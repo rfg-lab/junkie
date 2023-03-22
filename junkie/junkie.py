@@ -17,14 +17,14 @@ class junkie:
     Arguments:
     volume = 3D input image
     cmap = default('gray'), string for the matplotlib colormap
-    figsize = default(8,8), to set the size of the figure
+    figsize = default(4,4), to set the size of the figure
     
     """
     
     next_figure_index: str = 1
     __version__: str = '2023.3.0'
 
-    def __init__(self, volume, cmap='gray', figsize=(8,8)):
+    def __init__(self, volume, cmap='gray', figsize=(4,4)):
         self.volume: np.ndarray = volume
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
