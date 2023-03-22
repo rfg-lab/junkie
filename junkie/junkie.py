@@ -1,3 +1,5 @@
+from typing import List, Tuple
+
 import numpy as np
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
@@ -19,14 +21,15 @@ class junkie:
     
     """
     
-    next_figure_index = 1
+    next_figure_index: str = 1
+    __version__: str = '2023.3.0'
 
     def __init__(self, volume, cmap='gray', figsize=(8,8)):
-        self.volume = volume
-        self.cmap = cmap
-        self.figsize = figsize
+        self.volume: np.ndarray = volume
+        self.cmap: str = cmap
+        self.figsize: Tuple[int, int] = figsize
         plt.set_cmap(cmap)
-        self.v = [np.min(volume), np.max(volume)]
+        self.v: List = [np.min(volume), np.max(volume)]
         self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
         junkie.next_figure_index += 1
         plt.imshow(self.volume[0,:,:], vmin=self.v[0], vmax=self.v[1])
