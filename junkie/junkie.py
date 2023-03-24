@@ -4,7 +4,7 @@ import numpy as np
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
-# You will need this line in your jupyter notebook: %matplotlib notebook
+# You will need this line in your jupyter notebook: %matplotlib widget
 
 class junkie:
     """ 
@@ -25,6 +25,8 @@ class junkie:
     __version__: str = '2023.3.0'
 
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
+        
+        plt.style.use('dark_background')
         self.volume: np.ndarray = volume
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
