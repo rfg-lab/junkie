@@ -12,8 +12,9 @@ plt.rcParams["toolbar"] = "toolmanager"
 
 class junkie:
     """ 
-    junkie: JUpyter NotebooK Image Explorer
-    junkie displays and allows exploration of volumetric data. 
+    junkie: a JUpyter NotebooK Image Explorer
+    junkie displays and allows exploration of volumetric data 
+    in a Jupyter notebook. 
     
     User can interactively change the slice plane and 
     the slice number being viewed. 
@@ -27,7 +28,7 @@ class junkie:
     
     next_figure_index: str = 1
     orientations = {"x-y": [0, 1, 2], "z-x": [1, 2, 0], "z-y": [2, 1, 0]}
-    __version__: str = '2023.3.0'
+    __version__: str = '2023.5.0'
 
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
         
