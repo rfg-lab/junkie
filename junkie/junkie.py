@@ -28,7 +28,7 @@ class junkie:
     
     next_figure_index: str = 1
     orientations = {"x-y": [0, 1, 2], "z-x": [1, 2, 0], "z-y": [2, 1, 0]}
-    __version__: str = '2023.5.0'
+    __version__: str = '2023.5.1'
 
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
         
