@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "junkie-rfglab"
-version = "2023.5.0"
+dynamic = ["version"]
+
 authors = [
   { name="Rodrigo Fernandez-Gonzalez", email="rodrigo.fernandez.gonzalez@utoronto.ca" },
 ]
@@ -23,6 +24,9 @@ dependencies = [
   "matplotlib",
   "skimage",
 ]
+
+[tool.setuptools.dynamic]
+version = {attr = "junkie-rfglab.__version__"}
 
 [project.urls]
 "Homepage" = "https://bitbucket.com/rfg_lab/junkie"
