@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "junkie-rfglab"
-version = "2023.3.0"
+version = "2023.4.0"
 authors = [
   { name="Rodrigo Fernandez-Gonzalez", email="rodrigo.fernandez.gonzalez@utoronto.ca" },
 ]
@@ -18,9 +18,10 @@ classifiers=[
 ]
 dependencies = [
   "numpy",
+  "ipympl>=0.9",
   "ipywidgets>=8.0",
   "matplotlib",
-  "ipympl>=0.9",
+  "skimage",
 ]
 
 [project.urls]
