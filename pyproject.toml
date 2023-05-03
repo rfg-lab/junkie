@@ -25,8 +25,11 @@ dependencies = [
   "skimage",
 ]
 
+[tool.setuptools.packages.find]
+# exclude = ["tests"]  # empty by default
+
 [tool.setuptools.dynamic]
-version = {attr = "junkie-rfglab.__version__"}
+version = {attr = "junkie.junkie.__version__"}
 
 [project.urls]
 "Homepage" = "https://bitbucket.com/rfg_lab/junkie"
