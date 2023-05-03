@@ -7,7 +7,7 @@ import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 plt.rcParams["toolbar"] = "toolmanager"
 
-__version__: str = '2023.5.1'
+__version__: str = '2023.5.1'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
