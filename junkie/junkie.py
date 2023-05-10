@@ -43,6 +43,7 @@ class junkie:
 
         self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
         junkie.next_figure_index += 1
+        self.im_axes = None
 
         self.fig.canvas.header_visible = False  # remove the figure number; handle functions in canvas could be useful to control interaction.
         # self.fig.canvas.toolbar_visible = False
@@ -60,16 +61,17 @@ class junkie:
    
     def display_slice(self, reset_image: Optional[bool] = False):
         # Transpose the volume to orient according to the slice plane.
-        if reset_image or self.view_plane !=  self._plane_selection.value:
+        if reset_image or self.view_plane != self._plane_selection.value:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
             self._slice_slider.max = self.image_data.shape[0]-1
+            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
 
         # Plot slice for the given plane and slice.
-        if len(self.fig.axes):
-            self.fig.axes[0].imshow(self.image_data[self.curslice, :, :], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
         else:
-            plt.imshow(self.slices[self.curslice,:,:], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
+            self.im_axes.set_data(self.image_data[self.curslice, :, :])  # much faster than another imshow.
+            self.fig.canvas.draw_idle()
+            
 
     def create_toolbar(self):
         # buttons
