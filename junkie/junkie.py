@@ -30,7 +30,7 @@ class junkie:
     
     next_figure_index: str = 1
     orientations = {"x-y": [0, 1, 2], "z-x": [1, 2, 0], "z-y": [2, 1, 0]}
-    button_layout = {"width": "38px", "height": "38px"}
+    button_layout = {"width": "40px", "height": "40px"}
     
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
         
@@ -75,10 +75,11 @@ class junkie:
 
     def create_toolbar(self):
         # buttons
-        self._axes_button = ipyw.ToggleButton(icon='map', layout=junkie.button_layout, tooltip='axes', value=True)
+        # icons from https://fontawesome.com/v4/icons/
+        self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, tooltip='axes on/off', value=True)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
-        self._invert_button = ipyw.ToggleButton(icon='recycle', layout=junkie.button_layout, tooltip='invert', value=False)
+        self._invert_button = ipyw.ToggleButton(icon='retweet', layout=junkie.button_layout, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
         self._slice_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
