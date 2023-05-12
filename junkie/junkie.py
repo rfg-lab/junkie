@@ -5,7 +5,6 @@ import skimage
 import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
-plt.rcParams["toolbar"] = "toolmanager"
 
 __version__: str = '2023.5.1'  # this must be here for pyproject.toml to find it.
 
@@ -30,7 +29,7 @@ class junkie:
     
     next_figure_index: str = 1
     orientations = {"x-y": [0, 1, 2], "z-x": [1, 2, 0], "z-y": [2, 1, 0]}
-    button_layout = {"width": "40px", "height": "40px"}
+    button_layout = {"width": "32px", "height": "32px"}
     
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
         
