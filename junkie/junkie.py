@@ -35,7 +35,26 @@ class junkie:
     def __init__(self, volume, cmap='gray', figsize=(4,4)):
         
         plt.style.use('dark_background')
-        self.slices: np.ndarray = volume
+        self.volume: np.ndarray = volume
+        self.slices: np.ndarray = None
+
+        match self.volume.ndim:
+            case 1:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, 2, 3, ))
+            case 2:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, 2, ))
+            case 3:
+                self.volume = np.expand_dims(self.volume, axis=(0, 1, ))
+            case 4:
+                self.volume = np.expand_dims(self.volume, axis=0)
+            case 5:
+                pass
+            case other:
+                print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://bitbucket.org/rfg_lab/junkie/issues and someone will teach me.")
+
+        self.color = self.volume[0]
+        self.slices = self.color[0]
+
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
         plt.set_cmap(cmap)
@@ -62,7 +81,7 @@ class junkie:
         if reset_image or self.view_plane != self._plane_selection.value:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
-            self._slice_slider.max = self.image_data.shape[0]-1
+            self._Z_slider.max = self.image_data.shape[0]-1
             self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
 
         # Plot slice for the given plane and slice.
@@ -80,9 +99,17 @@ class junkie:
         self._invert_button = ipyw.ToggleButton(icon='retweet', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
-        self._slice_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
+        self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=True, 
+            description='channel:')
+        self._channel_slider.observe(self._channel_slider_change)
+
+        self._t_slider = ipyw.IntSlider(min=0, max=self.volume.shape[1]-1, step=1, continuous_update=True, 
+            description='time point:')
+        self._t_slider.observe(self._t_slider_change)
+
+        self._Z_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
             description='image slice:')
-        self._slice_slider.observe(self._slice_slider_change)
+        self._Z_slider.observe(self._Z_slider_change)
 
         self._plane_selection = ipyw.RadioButtons(
             options=['x-y','z-y', 'z-x'], value='x-y', 
@@ -90,7 +117,7 @@ class junkie:
             style={'description_width': 'initial'})
         self._plane_selection.observe(self._view_change)
 
-        self.new_toolbar = ipyw.VBox([self._plane_selection, self._slice_slider, ipyw.HBox([self._axes_button, self._invert_button])])
+        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._axes_button, self._invert_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -106,8 +133,16 @@ class junkie:
         self.slices = skimage.util.invert(self.slices)
         self.display_slice(True)
 
-    def _slice_slider_change(self, change):
-        self.curslice = self._slice_slider.value
+    def _Z_slider_change(self, change):
+        self.curslice = self._Z_slider.value
+        self.display_slice()
+
+    def _t_slider_change(self, change):
+        self.curslice = self._t_slider.value
+        self.display_slice()
+
+    def _channel_slider_change(self, change):
+        self.curslice = self._channel_slider.value
         self.display_slice()
 
     def _view_change(self, change):
