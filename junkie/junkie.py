@@ -101,21 +101,30 @@ class junkie:
 
         self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=True, 
             description='channel:')
-        self._channel_slider.observe(self._channel_slider_change)
+        if self.volume.shape[0] > 1:
+            self._channel_slider.observe(self._channel_slider_change)
+        else:
+            self._channel_slider.disabled = True
 
         self._t_slider = ipyw.IntSlider(min=0, max=self.volume.shape[1]-1, step=1, continuous_update=True, 
             description='time point:')
-        self._t_slider.observe(self._t_slider_change)
+        if self.volume.shape[1] > 1:
+            self._t_slider.observe(self._t_slider_change)
+        else:
+            self._t_slider.disabled = True
 
         self._Z_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
             description='image slice:')
-        self._Z_slider.observe(self._Z_slider_change)
-
         self._plane_selection = ipyw.RadioButtons(
             options=['x-y','z-y', 'z-x'], value='x-y', 
             description='slicing plane:', disabled=False,
             style={'description_width': 'initial'})
-        self._plane_selection.observe(self._view_change)
+        if self.slices.shape[0] > 1:
+            self._Z_slider.observe(self._Z_slider_change)
+            self._plane_selection.observe(self._view_change)
+        else:
+            self._Z_slider.disabled = True
+            self._plane_selection.disabled = True
 
         self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._axes_button, self._invert_button])])
 
