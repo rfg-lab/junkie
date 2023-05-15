@@ -14,14 +14,14 @@ __version__: str = '2023.5.1'  # this must be here for pyproject.toml to find it
 class junkie:
     """ 
     junkie: a JUpyter NotebooK Image Explorer
-    junkie displays and allows exploration of volumetric data 
-    in a Jupyter notebook. 
+    junkie displays and allows exploration of n-dimensional 
+    images in a Jupyter notebook. 
     
-    User can interactively change the slice plane and 
-    the slice number being viewed. 
+    User can interactively change the channel, time point, 
+    slice plane ands slice number being viewed. 
 
     Arguments:
-    volume = 3D input image
+    volume = 2D-5D input image as a numpy array
     cmap = default('gray'), string for the matplotlib colormap
     figsize = default(4,4), to set the size of the figure
     
