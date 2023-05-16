@@ -72,7 +72,7 @@ class junkie:
         self.curslice: int = 0
         self.view_plane: str = list(junkie.orientations.keys())[0]
 
-        self.create_toolbar()
+        self.create_UI()
  
         self.display_slice(reset_image=True)
    
@@ -82,9 +82,6 @@ class junkie:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
             
-            # Move these three lines here and in create_toolbar into _setupUI()?
-            self._channel_slider.max = self.volume.shape[0]-1
-            self._t_slider.max = self.volume.shape[1]-1
             self._Z_slider.max = self.image_data.shape[0]-1
 
             self._setupUI()            
@@ -97,7 +94,7 @@ class junkie:
             self.fig.canvas.draw_idle()
             
 
-    def create_toolbar(self):
+    def create_UI(self):
         # buttons
         # icons from https://fontawesome.com/v4/icons/
         self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=True)  
