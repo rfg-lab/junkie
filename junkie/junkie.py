@@ -81,7 +81,14 @@ class junkie:
         if reset_image or self.view_plane != self._plane_selection.value:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
+            
+            # Move these three lines here and in create_toolbar into _setupUI()?
+            self._channel_slider.max = self.volume.shape[0]-1
+            self._t_slider.max = self.volume.shape[1]-1
             self._Z_slider.max = self.image_data.shape[0]-1
+
+            self._setupUI()            
+            
             self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
 
         # Plot slice for the given plane and slice.
@@ -101,34 +108,34 @@ class junkie:
 
         self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=True, 
             description='channel:')
-        if self.volume.shape[0] > 1:
-            self._channel_slider.observe(self._channel_slider_change)
-        else:
-            self._channel_slider.disabled = True
+        self._channel_slider.observe(self._channel_slider_change)
 
         self._t_slider = ipyw.IntSlider(min=0, max=self.volume.shape[1]-1, step=1, continuous_update=True, 
             description='time point:')
-        if self.volume.shape[1] > 1:
-            self._t_slider.observe(self._t_slider_change)
-        else:
-            self._t_slider.disabled = True
+        self._t_slider.observe(self._t_slider_change)
 
         self._Z_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
             description='image slice:')
+        self._Z_slider.observe(self._Z_slider_change)
+
         self._plane_selection = ipyw.RadioButtons(
             options=['x-y','z-y', 'z-x'], value='x-y', 
             description='slicing plane:', disabled=False,
             style={'description_width': 'initial'})
-        if self.slices.shape[0] > 1:
-            self._Z_slider.observe(self._Z_slider_change)
-            self._plane_selection.observe(self._view_change)
-        else:
-            self._Z_slider.disabled = True
-            self._plane_selection.disabled = True
+        self._plane_selection.observe(self._view_change)
 
         self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._axes_button, self._invert_button])])
 
+        #self._setupUI()
+
         IPyd.display(self.new_toolbar)
+
+    # Enables/disables UI components.
+    def _setupUI(self):
+        self._channel_slider.disabled = False if self.volume.shape[0] > 1 else True
+        self._t_slider.disabled = False if self.volume.shape[1] > 1 else True
+        self._Z_slider.disabled = False if self.slices.shape[0] > 1 else True
+        self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
 
     def _axes_button_click(self, b):
         if self.axes_visible:
@@ -143,16 +150,19 @@ class junkie:
         self.display_slice(True)
 
     def _Z_slider_change(self, change):
-        self.curslice = self._Z_slider.value
-        self.display_slice()
+        if not self._Z_slider.disabled:
+            self.curslice = self._Z_slider.value
+            self.display_slice()
 
     def _t_slider_change(self, change):
-        self.curslice = self._t_slider.value
-        self.display_slice()
+        if not self._t_slider.disabled:
+            self.curslice = self._t_slider.value
+            self.display_slice()
 
     def _channel_slider_change(self, change):
-        self.curslice = self._channel_slider.value
-        self.display_slice()
+        if not self._channel_slider.disabled:
+            self.curslice = self._channel_slider.value
+            self.display_slice()
 
     def _view_change(self, change):
         self.display_slice()
