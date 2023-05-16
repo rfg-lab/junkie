@@ -126,8 +126,6 @@ class junkie:
 
         self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._axes_button, self._invert_button])])
 
-        #self._setupUI()
-
         IPyd.display(self.new_toolbar)
 
     # Enables/disables UI components.
@@ -156,13 +154,14 @@ class junkie:
 
     def _t_slider_change(self, change):
         if not self._t_slider.disabled:
-            self.curslice = self._t_slider.value
-            self.display_slice()
+            self.slices = self.color[self._t_slider.value]
+            self.display_slice(True)
 
     def _channel_slider_change(self, change):
         if not self._channel_slider.disabled:
-            self.curslice = self._channel_slider.value
-            self.display_slice()
+            self.color = self.volume[self._channel_slider.value]
+            self.slices = self.color[self._t_slider.value]
+            self.display_slice(True)
 
     def _view_change(self, change):
         self.display_slice()
