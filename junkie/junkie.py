@@ -121,7 +121,15 @@ class junkie:
             style={'description_width': 'initial'})
         self._plane_selection.observe(self._view_change)
 
-        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._axes_button, self._invert_button])])
+        self._vmin_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
+            description='minimum pixel value:')
+        self._vmin_slider.observe(self._vminmax_slider_change)
+        self._vmax_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
+            description='maximum pixel value:')
+        self._vmax_slider.value = self.pix_val_min_max[1]
+        self._vmax_slider.observe(self._vminmax_slider_change)
+
+        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -162,3 +170,7 @@ class junkie:
 
     def _view_change(self, change):
         self.display_slice()
+
+    def _vminmax_slider_change(self, change):
+        self.display_slice()
+
