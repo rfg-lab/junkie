@@ -74,11 +74,11 @@ class junkie:
 
         self.create_UI()
  
-        self.display_slice(reset_image=True)
+        self.display_slice(reset_slices=True)
    
-    def display_slice(self, reset_image: Optional[bool] = False):
+    def display_slice(self, reset_slices: Optional[bool] = False):
         # Transpose the volume to orient according to the slice plane.
-        if reset_image or self.view_plane != self._plane_selection.value:
+        if reset_slices or self.view_plane != self._plane_selection.value:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
             
