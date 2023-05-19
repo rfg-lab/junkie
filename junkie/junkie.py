@@ -58,7 +58,7 @@ class junkie:
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
         plt.set_cmap(cmap)
-        self.pix_val_min_max: List = [np.min(volume), np.max(volume)]
+        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)] 
 
         self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
         junkie.next_figure_index += 1
@@ -91,6 +91,7 @@ class junkie:
         # Plot slice for the given plane and slice.
         else:
             self.im_axes.set_data(self.image_data[self.curslice, :, :])  # much faster than another imshow.
+            self.im_axes.set_clim(self.pix_val_min_max)
             self.fig.canvas.draw_idle()
             
 
@@ -122,12 +123,12 @@ class junkie:
         self._plane_selection.observe(self._view_change)
 
         self._vmin_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
-            description='minimum pixel value:')
-        self._vmin_slider.observe(self._vminmax_slider_change)
+            description='minimum pixel value:', style={'description_width': 'auto'})
+        self._vmin_slider.observe(self._vmin_slider_change)
         self._vmax_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
-            description='maximum pixel value:')
+            description='maximum pixel value:', style={'description_width': 'auto'})
         self._vmax_slider.value = self.pix_val_min_max[1]
-        self._vmax_slider.observe(self._vminmax_slider_change)
+        self._vmax_slider.observe(self._vmax_slider_change)
 
         self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button])])
 
@@ -165,12 +166,29 @@ class junkie:
     def _channel_slider_change(self, change):
         if not self._channel_slider.disabled:
             self.color = self.volume[self._channel_slider.value]
+            self.pix_val_min_max = [np.min(self.color), np.max(self.color)]
+            
+            self._vmin_slider.max = self.pix_val_min_max[1]
+            self._vmax_slider.max = self.pix_val_min_max[1]
+            self._vmax_slider.value = self.pix_val_min_max[1]
+            self._vmin_slider.value = 0
+            
             self.slices = self.color[self._t_slider.value]
             self.display_slice(True)
 
     def _view_change(self, change):
         self.display_slice()
 
-    def _vminmax_slider_change(self, change):
+    def _vmin_slider_change(self, change):
+        if self._vmin_slider.value > self._vmax_slider.value:
+            self._vmax_slider.value = self._vmin_slider.value
+
+        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
 
+    def _vmax_slider_change(self, change):
+        if self._vmax_slider.value < self._vmin_slider.value:
+            self._vmin_slider.value = self._vmax_slider.value
+
+        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        self.display_slice()
