@@ -168,9 +168,7 @@ class junkie:
             self.color = self.volume[self._channel_slider.value]
             self.pix_val_min_max = [np.min(self.color), np.max(self.color)]
             
-            self._vmin_slider.max = self.pix_val_min_max[1]
-            self._vmax_slider.max = self.pix_val_min_max[1]
-            self._vmax_slider.value = self.pix_val_min_max[1]
+            self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
             self._vmin_slider.value = 0
             
             self.slices = self.color[self._t_slider.value]
@@ -180,7 +178,6 @@ class junkie:
         self.display_slice()
 
     def _vmin_slider_change(self, change):
-        print(f"vmin {change}")
         if self._vmin_slider.value > self._vmax_slider.value:
             self._vmax_slider.value = self._vmin_slider.value
 
@@ -188,7 +185,6 @@ class junkie:
         self.display_slice()
 
     def _vmax_slider_change(self, change):
-        print(f"vmax {change}")
         if self._vmax_slider.value < self._vmin_slider.value:
             self._vmin_slider.value = self._vmax_slider.value
 
