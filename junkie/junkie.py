@@ -49,7 +49,7 @@ class junkie:
                 self.volume = np.expand_dims(self.volume, axis=0)
             case 5:
                 pass
-            case other:
+            case _:
                 print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://bitbucket.org/rfg_lab/junkie/issues and someone will teach me.")
 
         self.color = self.volume[0]
@@ -180,6 +180,7 @@ class junkie:
         self.display_slice()
 
     def _vmin_slider_change(self, change):
+        print(f"vmin {change}")
         if self._vmin_slider.value > self._vmax_slider.value:
             self._vmax_slider.value = self._vmin_slider.value
 
@@ -187,6 +188,7 @@ class junkie:
         self.display_slice()
 
     def _vmax_slider_change(self, change):
+        print(f"vmax {change}")
         if self._vmax_slider.value < self._vmin_slider.value:
             self._vmin_slider.value = self._vmax_slider.value
 
