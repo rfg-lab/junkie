@@ -69,6 +69,7 @@ class junkie:
 
         # state properties.
         self.axes_visible: bool = True
+        self.continuous_update: bool = True
         self.curslice: int = 0
         self.view_plane: str = list(junkie.orientations.keys())[0]
 
@@ -101,36 +102,39 @@ class junkie:
         self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=True)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
-        self._invert_button = ipyw.ToggleButton(icon='retweet', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
+        self._invert_button = ipyw.ToggleButton(icon='refresh', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
-        self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=True, 
+        self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=False)
+        self._continuousupdate_button.observe(self._continuousupdate_button_click, 'value')
+
+        self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=self.continuous_update, 
             description='channel:')
-        self._channel_slider.observe(self._channel_slider_change)
+        self._channel_slider.observe(self._channel_slider_change, 'value')
 
-        self._t_slider = ipyw.IntSlider(min=0, max=self.volume.shape[1]-1, step=1, continuous_update=True, 
+        self._t_slider = ipyw.IntSlider(min=0, max=self.volume.shape[1]-1, step=1, continuous_update=self.continuous_update, 
             description='time point:')
-        self._t_slider.observe(self._t_slider_change)
+        self._t_slider.observe(self._t_slider_change, 'value')
 
-        self._Z_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=True, 
+        self._Z_slider = ipyw.IntSlider(min=0, max=self.slices.shape[0]-1, step=1, continuous_update=self.continuous_update, 
             description='image slice:')
-        self._Z_slider.observe(self._Z_slider_change)
+        self._Z_slider.observe(self._Z_slider_change, 'value')
 
         self._plane_selection = ipyw.RadioButtons(
             options=['x-y','z-y', 'z-x'], value='x-y', 
             description='slicing plane:', disabled=False,
             style={'description_width': 'initial'})
-        self._plane_selection.observe(self._view_change)
+        self._plane_selection.observe(self._view_change, 'value')
 
-        self._vmin_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
+        self._vmin_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=self.continuous_update, 
             description='minimum pixel value:', style={'description_width': 'auto'})
         self._vmin_slider.observe(self._vmin_slider_change)
-        self._vmax_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=True, 
+        self._vmax_slider = ipyw.IntSlider(min=0, max=self.pix_val_min_max[1], step=1, continuous_update=self.continuous_update, 
             description='maximum pixel value:', style={'description_width': 'auto'})
         self._vmax_slider.value = self.pix_val_min_max[1]
-        self._vmax_slider.observe(self._vmax_slider_change)
+        self._vmax_slider.observe(self._vmax_slider_change, 'value')
 
-        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button])])
+        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -152,6 +156,15 @@ class junkie:
     def _invert_button_click(self, b):
         self.slices = skimage.util.invert(self.slices)
         self.display_slice(True)
+
+    def _continuousupdate_button_click(self, b):
+        self.continuous_update = not self.continuous_update
+        
+        self._channel_slider.continuous_update = self.continuous_update
+        self._t_slider.continuous_update = self.continuous_update
+        self._Z_slider.continuous_update = self.continuous_update
+        self._vmin_slider.continuous_update = self.continuous_update
+        self._vmax_slider.continuous_update = self.continuous_update
 
     def _Z_slider_change(self, change):
         if not self._Z_slider.disabled:
