@@ -77,6 +77,16 @@ class junkie:
  
         self.display_slice(reset_slices=True)
    
+    def reset_volume(self):
+            self.color = self.volume[self._channel_slider.value]
+            self.pix_val_min_max = [np.min(self.color), np.max(self.color)]
+            
+            self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
+            self._vmin_slider.value = 0
+            
+            self.slices = self.color[self._t_slider.value]
+
+
     def display_slice(self, reset_slices: Optional[bool] = False):
         # Transpose the volume to orient according to the slice plane.
         if reset_slices or self.view_plane != self._plane_selection.value:
@@ -99,13 +109,13 @@ class junkie:
     def create_UI(self):
         # buttons
         # icons from https://fontawesome.com/v4/icons/
-        self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=True)  
+        self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=self.axes_visible)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
         self._invert_button = ipyw.ToggleButton(icon='refresh', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
-        self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=False)
+        self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=self.continuous_update)
         self._continuousupdate_button.observe(self._continuousupdate_button_click, 'value')
 
         self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=self.continuous_update, 
@@ -154,7 +164,8 @@ class junkie:
         self.axes_visible = not self.axes_visible
 
     def _invert_button_click(self, b):
-        self.slices = skimage.util.invert(self.slices)
+        self.volume = skimage.util.invert(self.volume)
+        self.reset_volume()
         self.display_slice(True)
 
     def _continuousupdate_button_click(self, b):
@@ -178,13 +189,7 @@ class junkie:
 
     def _channel_slider_change(self, change):
         if not self._channel_slider.disabled:
-            self.color = self.volume[self._channel_slider.value]
-            self.pix_val_min_max = [np.min(self.color), np.max(self.color)]
-            
-            self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
-            self._vmin_slider.value = 0
-            
-            self.slices = self.color[self._t_slider.value]
+            self.reset_volume()
             self.display_slice(True)
 
     def _view_change(self, change):
