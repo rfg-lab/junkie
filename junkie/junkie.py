@@ -168,8 +168,6 @@ class junkie:
         new_max = max_val-self._vmin_slider.value  # this is the new max, as we are inverting the image.
         new_min = max_val-self._vmax_slider.value  # this is the new min, as we are inverting the image.
 
-        print(f"{max_val}-{self._vmin_slider.value}={new_min}, {max_val}-{self._vmax_slider.value}={new_max}")
-
         self.volume = skimage.util.invert(self.volume)
         self.reset_volume()
         self.display_slice(True)
