@@ -58,7 +58,7 @@ class junkie:
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
         plt.set_cmap(cmap)
-        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)] 
+        self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # stores min and max pixels values in the current channel.
 
         self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
         junkie.next_figure_index += 1
@@ -97,12 +97,12 @@ class junkie:
 
             self._setupUI()            
             
-            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self.pix_val_min_max[0], vmax=self.pix_val_min_max[1])
+            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value)
 
         # Plot slice for the given plane and slice.
         else:
             self.im_axes.set_data(self.image_data[self.curslice, :, :])  # much faster than another imshow.
-            self.im_axes.set_clim(self.pix_val_min_max)
+            self.im_axes.set_clim([self._vmin_slider.value, self._vmax_slider.value])
             self.fig.canvas.draw_idle()
             
 
@@ -164,9 +164,18 @@ class junkie:
         self.axes_visible = not self.axes_visible
 
     def _invert_button_click(self, b):
+        max_val = np.iinfo(self.slices.dtype).max
+        new_max = max_val-self._vmin_slider.value  # this is the new max, as we are inverting the image.
+        new_min = max_val-self._vmax_slider.value  # this is the new min, as we are inverting the image.
+
+        print(f"{max_val}-{self._vmin_slider.value}={new_min}, {max_val}-{self._vmax_slider.value}={new_max}")
+
         self.volume = skimage.util.invert(self.volume)
         self.reset_volume()
         self.display_slice(True)
+
+        self._vmin_slider.value = new_min
+        self._vmax_slider.value = new_max
 
     def _continuousupdate_button_click(self, b):
         self.continuous_update = not self.continuous_update
@@ -199,12 +208,12 @@ class junkie:
         if self._vmin_slider.value > self._vmax_slider.value:
             self._vmax_slider.value = self._vmin_slider.value
 
-        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
 
     def _vmax_slider_change(self, change):
         if self._vmax_slider.value < self._vmin_slider.value:
             self._vmin_slider.value = self._vmax_slider.value
 
-        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
