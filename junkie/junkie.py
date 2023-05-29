@@ -1,3 +1,4 @@
+import os
 from typing import List, Optional, Tuple
 
 import numpy as np
@@ -31,9 +32,13 @@ class junkie:
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     button_layout = {'width': 'auto', 'height': '32px'}
     button_style = {'font_size': '12px'}
+    image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     
-    def __init__(self, volume, cmap='gray', figsize=(4,4)):
-        
+    def __init__(self, volume: np.ndarray|str, cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+        # if volume is a str ...
+        if isinstance(volume, str):
+            volume = self.read_image(volume)
+
         plt.style.use('dark_background')
         self.volume: np.ndarray = volume
         self.slices: np.ndarray = None
@@ -215,3 +220,21 @@ class junkie:
 
         #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
+
+    def read_image(self, file_path: str) -> Optional[np.ndarray]:
+        if not os.path.isfile(file_path):
+            return None
+        
+        _, ext = os.path.splitext(file_path)
+
+        # First try to read images within the allowed extensions.
+        if ext in junkie.image_extensions:
+            im = skimage.io.imread(file_path)
+        # If the extension is unknown, try to read as a tiff file.
+        else:
+            try:
+                im = skimage.io.imread(file_path, plugin='tifffile')
+            except:
+                return None
+
+        return im
