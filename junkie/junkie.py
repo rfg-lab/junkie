@@ -221,20 +221,33 @@ class junkie:
         #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
 
-    def read_image(self, file_path: str) -> Optional[np.ndarray]:
-        if not os.path.isfile(file_path):
-            return None
-        
-        _, ext = os.path.splitext(file_path)
+    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=()) -> Optional[np.ndarray]:
+        im: np.ndarray = None
 
-        # First try to read images within the allowed extensions.
-        if ext in junkie.image_extensions:
-            im = skimage.io.imread(file_path)
-        # If the extension is unknown, try to read as a tiff file.
-        else:
-            try:
-                im = skimage.io.imread(file_path, plugin='tifffile')
-            except:
-                return None
+        if os.path.isfile(file_path):        
+            _, ext = os.path.splitext(file_path)
+
+            # First try to read images within the allowed extensions.
+            if ext in junkie.image_extensions:
+                im = skimage.io.imread(file_path)
+            # If the extension is unknown, try to read as a tiff file.
+            else:
+                try:
+                    im = skimage.io.imread(file_path, plugin='tifffile')
+                except:
+                    return None
+        
+        elif os.path.isdir(file_path):
+            channels: List[np.ndarray] = [[] for _ in channel_strs]
+
+            for filename in os.listdir(file_path):
+                img = skimage.io.imread(os.path.join(file_path, filename))
+                if img is not None:
+                    index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
+
+                    if index_list != []:
+                        channels[index_list[0]].append(img)
+
+            im = np.asarray(channels)
 
         return im
