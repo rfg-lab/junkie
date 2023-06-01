@@ -34,10 +34,10 @@ class junkie:
     button_style = {'font_size': '12px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     
-    def __init__(self, volume: np.ndarray|str, cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = None, cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         # if volume is a str, read it as an image.
         if isinstance(volume, str):
-            volume = self.read_image(volume)
+            volume = self.read_image(volume, channel_strs)
 
         plt.style.use('dark_background')
         self.volume: np.ndarray = volume
@@ -221,7 +221,7 @@ class junkie:
         #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
 
-    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=()) -> Optional[np.ndarray]:
+    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
         if os.path.isfile(file_path):        
