@@ -7,7 +7,7 @@ import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
-__version__: str = '2023.5.1'  # this must be here for pyproject.toml to find it.
+__version__: str = '2023.6.0'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
