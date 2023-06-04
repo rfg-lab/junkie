@@ -13,10 +13,6 @@ To install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), type:
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) requires that you
 have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
-## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
-
-If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
-
 ## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
 To use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), first import it in a notebook:
@@ -48,6 +44,10 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 - *figsize* (Tuple[int, int]) specifies the image size. It defaults to *(4, 4)*.
 
 <!-- insert movie -->
+
+## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
+
+If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
 
 ## Sponsors
 
