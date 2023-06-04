@@ -22,7 +22,7 @@ class junkie:
     slice plane ands slice number being viewed. 
 
     Arguments:
-    volume = 2D-5D input image as a numpy array or file path
+    volume = 2D-5D input image as a numpy array or file/folder path
     cmap = default('gray'), string for the matplotlib colormap
     figsize = default(4,4), to set the size of the figure
     

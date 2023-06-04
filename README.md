@@ -8,7 +8,7 @@ To install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), type:
 
     $ python3 -m pip install --no-cache-dir -U junkie-rfglab
 
-### A note on the *Python interpreter*
+### A note on the Python interpreter
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) requires that you
 have [Python 3.10 or above](https://www.python.org/downloads/) installed.
@@ -17,9 +17,41 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
 
+## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
+
+To use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), first import it in a notebook:
+
+There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+
+- You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
+
+<!-- insert movie -->
+
+- You can also specifiy the path to the image that you want to open:
+
+<!-- insert movie -->
+
+- Or you can indicate a folder that contains an image sequence:
+
+<!-- insert movie -->
+
+- If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
+
+<!-- insert movie -->
+
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
+
+- *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*.
+
+<!-- insert movie -->
+
+- *figsize* (Tuple[int, int]) specifies the image size. It defaults to *(4, 4)*.
+
+<!-- insert movie -->
+
 ## Sponsors
 
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
 development and maintenance of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
-![Sponsors](./sponsors.png)
+![Sponsors](./docs/sponsors.png)
