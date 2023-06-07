@@ -17,11 +17,13 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) uses [matplotlib](https://matplotlib.org/) and [ipywidgets](https://ipywidgets.readthedocs.io/en/stable/), so there is some boiler plate code that you need before importing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
+![Importing JuNkIE](./docs/import_junkie.gif)
+
 There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
 
-![Importing JuNkIE](./docs/import_junkie.gif)
+![Opening an ndarray](./docs/import_junkie.gif)
 
 - You can also specifiy the path to the image that you want to open:
 
