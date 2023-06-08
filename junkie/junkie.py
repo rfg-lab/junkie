@@ -221,7 +221,7 @@ class junkie:
         #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
         self.display_slice()
 
-    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]) -> Optional[np.ndarray]:
+    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
         if os.path.isfile(file_path):        
