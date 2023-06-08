@@ -23,15 +23,15 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
 
-![Opening an ndarray](./docs/import_junkie.gif)
+![Opening an ndarray](./docs/open_ndarray.gif)
 
 - You can also specifiy the path to the image that you want to open:
 
-<!-- insert movie -->
+![Opening a file path](./docs/open_file.gif)
 
 - Or you can indicate a folder that contains an image sequence:
 
-<!-- insert movie -->
+![Opening a folder](./docs/open_folder.gif)
 
 - If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
 
