@@ -23,6 +23,8 @@ class junkie:
 
     Arguments:
     volume = 2D-5D input image as a numpy array or file/folder path
+    channel_strs = tuple of strings to distinguish files from different channels 
+      (if opening multichannel images from a file sequence)
     cmap = default('gray'), string for the matplotlib colormap
     figsize = default(4,4), to set the size of the figure
     
@@ -34,7 +36,7 @@ class junkie:
     button_style = {'font_size': '12px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     
-    def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = None, cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
+    def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         # if volume is a str, read it as an image.
         if isinstance(volume, str):
             volume = self.read_image(volume, channel_strs)
