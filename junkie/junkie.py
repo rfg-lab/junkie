@@ -24,7 +24,7 @@ class junkie:
     Arguments:
     volume = 2D-5D input image as a numpy array or file/folder path
     channel_strs = tuple of strings to distinguish files from different channels 
-      (if opening multichannel images from a file sequence)
+      (if opening a multichannel image from a file sequence)
     cmap = default('gray'), string for the matplotlib colormap
     figsize = default(4,4), to set the size of the figure
     
