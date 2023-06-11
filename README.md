@@ -17,6 +17,13 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) uses [matplotlib](https://matplotlib.org/) and [ipywidgets](https://ipywidgets.readthedocs.io/en/stable/), so there is some boiler plate code that you need before importing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
+```python
+import matplotlib
+%matplotlib widgets
+
+from junkie import junkie
+```
+
 ![Importing JuNkIE](./docs/import_junkie.gif)
 
 There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
