@@ -35,7 +35,7 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 
 - If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
 
-<!-- insert movie -->
+![Opening mutiple channels from a folder](./docs/open_folder_multichannel.gif)
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
 
