@@ -22,7 +22,7 @@ dependencies = [
   "ipympl>=0.9",
   "ipywidgets>=8.0",
   "matplotlib>=3.7",
-  "scikit-image>=0.19",
+  "scikit-image",
 ]
 
 [tool.setuptools.dynamic]
