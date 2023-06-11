@@ -39,9 +39,9 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
 
-- *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*.
+- *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
 
-<!-- insert movie -->
+![Color maps](./docs/colormaps.gif)
 
 - *figsize* (Tuple[int, int]) specifies the image size. It defaults to *(4, 4)*.
 
