@@ -43,9 +43,9 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 
 ![Color maps](./docs/colormaps.gif)
 
-- *figsize* (Tuple[int, int]) specifies the image size. It defaults to *(4, 4)*.
+- *figsize* (Tuple[int, int]) specifies the image panel size. The image aspect ratio is maintained. It defaults to *(4, 4)*.
 
-<!-- insert movie -->
+![Figure size](./docs/figsize.gif)
 
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
