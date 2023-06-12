@@ -1,4 +1,4 @@
-from junkie import junkie
+import junkie
 
 name = "junkie"
 
