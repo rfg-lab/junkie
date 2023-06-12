@@ -30,6 +30,8 @@ class junkie:
     
     """
     
+    __version__ = __version__  # defines junkie.__version__
+
     next_figure_index: str = 1
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     button_layout = {'width': 'auto', 'height': '32px'}
