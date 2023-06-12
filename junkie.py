@@ -7,7 +7,7 @@ import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
-__version__: str = '2023.6.3'  # this must be here for pyproject.toml to find it.
+__version__: str = '2023.6.4'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
@@ -40,6 +40,9 @@ class junkie:
         # if volume is a str, read it as an image.
         if isinstance(volume, str):
             volume = self.read_image(volume, channel_strs)
+            if volume is None:
+                # throw exception instead.
+                print(f'No volume found at that path. The current path is {os.path.curdir}.')
 
         plt.style.use('dark_background')
         self.volume: np.ndarray = volume
