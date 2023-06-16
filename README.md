@@ -54,6 +54,10 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 
 ![Figure size](./docs/figsize.gif)
 
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a new one with additional functionality:
+
+![Toolbar](./docs/toolbar.gif)
+
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
 If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
