@@ -156,7 +156,10 @@ class junkie:
         self._vmax_slider.value = self.pix_val_min_max[1]
         self._vmax_slider.observe(self._vmax_slider_change, 'value')
 
-        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
+        self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
+        self._autocontrast_button.on_click(self._autocontrast_button_click)
+
+        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._autocontrast_button, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -186,6 +189,13 @@ class junkie:
 
         self._vmin_slider.value = new_min
         self._vmax_slider.value = new_max
+
+    def _autocontrast_button_click(self, b):
+        low = np.min(self.image_data[self.curslice,:,:])
+        high = np.max(self.image_data[self.curslice,:,:])
+
+        self._vmin_slider.value = low
+        self._vmax_slider.value = high
 
     def _continuousupdate_button_click(self, b):
         self.continuous_update = not self.continuous_update
