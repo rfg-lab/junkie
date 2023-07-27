@@ -159,7 +159,7 @@ class junkie:
         self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
         self._autocontrast_button.on_click(self._autocontrast_button_click)
 
-        self.new_toolbar = ipyw.VBox([self._channel_slider, self._t_slider, self._plane_selection, self._Z_slider, ipyw.HBox([self._vmin_slider, self._autocontrast_button, self._vmax_slider]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
+        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
