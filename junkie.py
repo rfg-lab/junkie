@@ -35,7 +35,7 @@ class junkie:
     next_figure_index: str = 1
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     button_layout = {'width': 'auto', 'height': '32px'}
-    button_style = {'font_size': '12px'}
+    button_style = {'font_size': '14px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     
     def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
@@ -120,7 +120,7 @@ class junkie:
 
     def create_UI(self):
         # buttons
-        # icons from https://fontawesome.com/v4/icons/
+        # icons from https://fontawesome.com/v4/icons/ or use "description='\uXXXX'" with the unicode symbol.
         self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=self.axes_visible)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
