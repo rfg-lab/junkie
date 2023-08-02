@@ -27,7 +27,7 @@ from junkie import junkie
 
 ![Importing JuNkIE](./docs/import_junkie.gif)
 
-There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
 
@@ -58,6 +58,12 @@ There are a couple of ways to open an image with [JuNkIE](https://bitbucket.org/
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a new one with additional functionality:
 
 ![Toolbar](./docs/toolbar.gif)
+
+## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
+
+As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), there may be small changes to the user interface. This is how [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) looks as of today:
+
+![JuNkIE today](./docs/junkie_today.gif)
 
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
