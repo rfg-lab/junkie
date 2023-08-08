@@ -9,6 +9,8 @@ To install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), type:
 
     $ python3 -m pip install --no-cache-dir -U junkie-rfglab
 
+We do most of the development and testing of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) in [Jupyter Lab](https://jupyter.org/install), so we strongly recommend using [Jupyter Lab](https://jupyter.org/install) over other Jupyter notebook services. 
+
 ### A note on the Python interpreter
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) requires that you
