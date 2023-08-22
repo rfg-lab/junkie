@@ -64,6 +64,13 @@ class junkie:
             case _:
                 print(f"I don't know how to deal with {self.volume.ndim}-dimensional images. But file an issue at https://bitbucket.org/rfg_lab/junkie/issues and someone will teach me.")
 
+        # image quality control: for images that are not unsigned int, convert to unsigned int with as many bits as necessary for the image range.
+        if not self.volume.dtype.kind == 'u':
+            self.volume = self.volume.astype(np.uint16)
+            im_range = int(np.ceil(self.volume.max()-self.volume.min())) if self.volume.min() < 0. else int(np.ceil(self.volume.max()))
+            min_bytes = int(np.ceil(len(bin(im_range)[2:])/8))
+            self.volume = self.volume.astype(np.dtype(f'uint{min_bytes*8}'))
+
         self.color = self.volume[0]
         self.slices = self.color[0]
 
