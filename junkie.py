@@ -137,6 +137,12 @@ class junkie:
         self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=self.continuous_update)
         self._continuousupdate_button.observe(self._continuousupdate_button_click, 'value')
 
+        self._fliph_button = ipyw.Button(icon='arrows-h', layout=junkie.button_layout, style=junkie.button_style, tooltip='flip horizontal')
+        self._fliph_button.on_click(self._flip_button_click)
+
+        self._flipv_button = ipyw.Button(icon='arrows-v', layout=junkie.button_layout, style=junkie.button_style, tooltip='flip vertical')
+        self._flipv_button.on_click(self._flip_button_click)
+
         self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=self.continuous_update, 
             description='channel:')
         self._channel_slider.observe(self._channel_slider_change, 'value')
@@ -166,7 +172,7 @@ class junkie:
         self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
         self._autocontrast_button.on_click(self._autocontrast_button_click)
 
-        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._invert_button, self._continuousupdate_button])])
+        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._fliph_button, self._flipv_button, self._invert_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -196,6 +202,15 @@ class junkie:
 
         self._vmin_slider.value = new_min
         self._vmax_slider.value = new_max
+
+    def _flip_button_click(self, b):
+        if b is self._fliph_button:
+            self.volume = self.volume[..., ::-1]
+        elif b is self._flipv_button:
+            self.volume = self.volume[..., ::-1, :]
+
+        self.reset_volume()
+        self.display_slice(True)
 
     def _autocontrast_button_click(self, b):
         low = np.min(self.image_data[self.curslice,:,:])
