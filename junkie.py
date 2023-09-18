@@ -131,7 +131,7 @@ class junkie:
         self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=self.axes_visible)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
-        self._invert_button = ipyw.ToggleButton(icon='refresh', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
+        self._invert_button = ipyw.ToggleButton(icon='star-half-o', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
         self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=self.continuous_update)
@@ -142,6 +142,9 @@ class junkie:
 
         self._flipv_button = ipyw.Button(icon='arrows-v', layout=junkie.button_layout, style=junkie.button_style, tooltip='flip vertical')
         self._flipv_button.on_click(self._flip_button_click)
+
+        self._rotate_button = ipyw.Button(icon='refresh', layout=junkie.button_layout, style=junkie.button_style, tooltip='rotate 90º clockwise')
+        self._rotate_button.on_click(self._rotate_button_click)
 
         self._channel_slider = ipyw.IntSlider(min=0, max=self.volume.shape[0]-1, step=1, continuous_update=self.continuous_update, 
             description='channel:')
@@ -172,7 +175,7 @@ class junkie:
         self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
         self._autocontrast_button.on_click(self._autocontrast_button_click)
 
-        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._fliph_button, self._flipv_button, self._invert_button, self._continuousupdate_button])])
+        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -208,6 +211,12 @@ class junkie:
             self.volume = self.volume[..., ::-1]
         elif b is self._flipv_button:
             self.volume = self.volume[..., ::-1, :]
+
+        self.reset_volume()
+        self.display_slice(True)
+
+    def _rotate_button_click(self, b):
+        self.volume = np.rot90(self.volume, -1, (3, 4))
 
         self.reset_volume()
         self.display_slice(True)
