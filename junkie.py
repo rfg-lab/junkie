@@ -96,14 +96,16 @@ class junkie:
  
         self.display_slice(reset_slices=True)
    
-    def reset_volume(self):
+    def reset_volume(self, reset_range: bool = True):
             self.color = self.volume[self._channel_slider.value]
-            self.pix_val_min_max = [np.min(self.color), np.max(self.color)]
-            
-            self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
-            self._vmin_slider.value = 0
-            
             self.slices = self.color[self._t_slider.value]
+
+            if reset_range:
+                self.pix_val_min_max = [np.min(self.color), np.max(self.color)]            
+                self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
+                self._vmin_slider.value = 0
+            
+
 
 
     def display_slice(self, reset_slices: Optional[bool] = False):
@@ -131,7 +133,7 @@ class junkie:
         self._axes_button = ipyw.ToggleButton(icon='area-chart', layout=junkie.button_layout, style=junkie.button_style, tooltip='axes on/off', value=self.axes_visible)  
         self._axes_button.observe(self._axes_button_click, 'value')
 
-        self._invert_button = ipyw.ToggleButton(icon='star-half-o', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
+        self._invert_button = ipyw.ToggleButton(icon='shield', layout=junkie.button_layout, style=junkie.button_style, tooltip='invert image', value=False)
         self._invert_button.observe(self._invert_button_click, 'value')
 
         self._continuousupdate_button = ipyw.ToggleButton(icon='fast-forward', layout=junkie.button_layout, style=junkie.button_style, tooltip='update continuously', value=self.continuous_update)
@@ -175,7 +177,7 @@ class junkie:
         self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
         self._autocontrast_button.on_click(self._autocontrast_button_click)
 
-        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._axes_button, self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._continuousupdate_button])])
+        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._axes_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -200,7 +202,7 @@ class junkie:
         new_min = max_val-self._vmax_slider.value  # this is the new min, as we are inverting the image.
 
         self.volume = skimage.util.invert(self.volume)
-        self.reset_volume()
+        self.reset_volume(True)
         self.display_slice(True)
 
         self._vmin_slider.value = new_min
@@ -212,13 +214,13 @@ class junkie:
         elif b is self._flipv_button:
             self.volume = self.volume[..., ::-1, :]
 
-        self.reset_volume()
+        self.reset_volume(False)
         self.display_slice(True)
 
     def _rotate_button_click(self, b):
         self.volume = np.rot90(self.volume, -1, (3, 4))
 
-        self.reset_volume()
+        self.reset_volume(False)
         self.display_slice(True)
 
     def _autocontrast_button_click(self, b):
@@ -249,7 +251,7 @@ class junkie:
 
     def _channel_slider_change(self, change):
         if not self._channel_slider.disabled:
-            self.reset_volume()
+            self.reset_volume(True)
             self.display_slice(True)
 
     def _view_change(self, change):
