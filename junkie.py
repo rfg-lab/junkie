@@ -104,9 +104,6 @@ class junkie:
                 self.pix_val_min_max = [np.min(self.color), np.max(self.color)]            
                 self._vmin_slider.max = self._vmax_slider.max = self._vmax_slider.value = self.pix_val_min_max[1]
                 self._vmin_slider.value = 0
-            
-
-
 
     def display_slice(self, reset_slices: Optional[bool] = False):
         # Transpose the volume to orient according to the slice plane.
@@ -198,7 +195,7 @@ class junkie:
 
     def _invert_button_click(self, b):
         if self.cmap.endswith("_r"):
-            self.cmap = self.cmap[::-2]
+            self.cmap = self.cmap[:-2]
         else:
             self.cmap += "_r"
         plt.set_cmap(self.cmap)
@@ -300,6 +297,6 @@ class junkie:
                     if index_list != []:
                         channels[index_list[0]].append(img)
 
-                im = np.asarray(channels)
+            im = np.asarray(channels)
 
         return im
