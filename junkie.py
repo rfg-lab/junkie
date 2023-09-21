@@ -199,7 +199,8 @@ class junkie:
         else:
             self.cmap += "_r"
         plt.set_cmap(self.cmap)
-        self.reset_volume(True)
+
+        self.reset_volume(False)
         self.display_slice(True)
 
     def _flip_button_click(self, b):
