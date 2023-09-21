@@ -71,6 +71,10 @@ As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/mast
 
 If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
 
+## Adding functionality onto [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
+
+If you would like to extend [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please check out [JuNkIE-picasso](https://bitbucket.org/raymond_hawkins_utor/junkie_picasso/src/master/), a [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) fork that allows you to define arbitrary image processing pipelines and integrate them into [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/).
+
 ## Sponsors
 
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
