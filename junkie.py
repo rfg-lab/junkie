@@ -197,16 +197,13 @@ class junkie:
         self.axes_visible = not self.axes_visible
 
     def _invert_button_click(self, b):
-        max_val = np.iinfo(self.slices.dtype).max
-        new_max = max_val-self._vmin_slider.value  # this is the new max, as we are inverting the image.
-        new_min = max_val-self._vmax_slider.value  # this is the new min, as we are inverting the image.
-
-        self.volume = skimage.util.invert(self.volume)
+        if self.cmap.endswith("_r"):
+            self.cmap = self.cmap[::-2]
+        else:
+            self.cmap += "_r"
+        plt.set_cmap(self.cmap)
         self.reset_volume(True)
         self.display_slice(True)
-
-        self._vmin_slider.value = new_min
-        self._vmax_slider.value = new_max
 
     def _flip_button_click(self, b):
         if b is self._fliph_button:
@@ -291,13 +288,18 @@ class junkie:
             channels: List[np.ndarray] = [[] for _ in channel_strs]
 
             for filename in os.listdir(file_path):
-                img = skimage.io.imread(os.path.join(file_path, filename))
+                _, ext = os.path.splitext(os.path.join(file_path, filename))
+                if ext in junkie.image_extensions:
+                    img = skimage.io.imread(os.path.join(file_path, filename))
+                else:
+                    img = None
+
                 if img is not None:
                     index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
 
                     if index_list != []:
                         channels[index_list[0]].append(img)
 
-            im = np.asarray(channels)
+                im = np.asarray(channels)
 
         return im
