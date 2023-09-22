@@ -37,6 +37,7 @@ class junkie:
     button_layout = {'width': 'auto', 'height': '32px'}
     button_style = {'font_size': '14px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    colormaps: List[str] = plt.colormaps()
     
     def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         # if volume is a str, read it as an image.
@@ -174,7 +175,10 @@ class junkie:
         self._autocontrast_button = ipyw.Button(description='auto', layout=junkie.button_layout, style=junkie.button_style, tooltip='auto contrast')
         self._autocontrast_button.on_click(self._autocontrast_button_click)
 
-        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, self._autocontrast_button])]), ipyw.HBox([self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._axes_button, self._continuousupdate_button])])
+        self._colormap_dropdown = ipyw.Dropdown(options=junkie.colormaps, value=self.cmap, tooltip='color map')
+        self._colormap_dropdown.observe(self._colormap_dropdown_change, 'value')
+
+        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, ipyw.HBox([self._autocontrast_button, self._colormap_dropdown])])]), ipyw.HBox([self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._axes_button, self._continuousupdate_button])])
 
         IPyd.display(self.new_toolbar)
 
@@ -198,10 +202,8 @@ class junkie:
             self.cmap = self.cmap[:-2]
         else:
             self.cmap += "_r"
-        plt.set_cmap(self.cmap)
 
-        self.reset_volume(False)
-        self.display_slice(True)
+        self._colormap_dropdown.value=self.cmap
 
     def _flip_button_click(self, b):
         if b is self._fliph_button:
@@ -264,6 +266,12 @@ class junkie:
             self._vmin_slider.value = self._vmax_slider.value
 
         #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        self.display_slice()
+
+    def _colormap_dropdown_change(self, change):
+        self.cmap = self._colormap_dropdown.value
+
+        plt.set_cmap(self.cmap)
         self.display_slice()
 
     def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
