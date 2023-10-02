@@ -3,6 +3,8 @@ from typing import List, Optional, Tuple
 
 import numpy as np
 import skimage
+import IPython
+IPython.get_ipython().run_line_magic('matplotlib', 'widget')
 import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
