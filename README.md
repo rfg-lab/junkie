@@ -22,7 +22,7 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie%2Fsrc%2Fmaster/HEAD?labpath=docs%2Fusing_junkie.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?labpath=docs%2Fusing_junkie.ipynb)
 
 There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
