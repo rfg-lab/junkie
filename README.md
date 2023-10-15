@@ -22,6 +22,8 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
+[![Binder](https://mybinder.org/badge_logo.svg)]( put_url_here )
+
 There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
