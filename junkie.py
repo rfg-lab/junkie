@@ -79,7 +79,6 @@ class junkie:
 
         self.cmap: str = cmap
         self.figsize: Tuple[int, int] = figsize
-        plt.set_cmap(cmap)
         self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # stores min and max pixels values in the current channel.
 
         self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
@@ -118,13 +117,12 @@ class junkie:
 
             self._setupUI()            
             
-            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value)
-
+            plt.figure(self.fig)
+            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
+            
         # Plot slice for the given plane and slice.
         else:
-            self.im_axes.set_data(self.image_data[self.curslice, :, :])  # much faster than another imshow.
-            self.im_axes.set_clim([self._vmin_slider.value, self._vmax_slider.value])
-            self.fig.canvas.draw_idle()
+            self.im_axes.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)
             
 
     def create_UI(self):
@@ -273,7 +271,6 @@ class junkie:
     def _colormap_dropdown_change(self, change):
         self.cmap = self._colormap_dropdown.value
 
-        plt.set_cmap(self.cmap)
         self.display_slice()
 
     def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
