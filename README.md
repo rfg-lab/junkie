@@ -24,37 +24,41 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?labpath=docs%2Fusing_junkie.ipynb)
 
+To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
+
+    from junkie import junkie
+
 There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
 - You can open an image with some other package (e.g. scikit-image, opencv, PIL, etc.) and invoke [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) with a [numpy ndarray](https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html) as the parameter:
 
-![Opening an ndarray](./docs/open_ndarray.gif)
+        import skimage.io as skio
+        astack = skio.imread('cells_movie.tif')
+        myim = junkie(astack)
 
 - You can also specifiy the path to the image that you want to open:
 
-![Opening a file path](./docs/open_file.gif)
+        myim = junkie('cells_movie.tif')
 
 - Or you can indicate a folder that contains an image sequence:
 
-![Opening a folder](./docs/open_folder.gif)
+        myim = junkie('./slices')
 
 - If there are image channels split into different files, you can also specify a tuple of strings to distinguish which files in the folder belong to which channel:
 
-![Opening mutiple channels from a folder](./docs/open_folder_multichannel.gif)
+        myim = junkie('./slices', ('488', '561'))
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
 
 - *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
 
-![Color maps](./docs/colormaps.gif)
+        myim = junkie('cells_movie.tif', cmap='viridis')
 
 - *figsize* (Tuple[int, int]) specifies the image panel size. The image aspect ratio is maintained. It defaults to *(4, 4)*.
 
-![Figure size](./docs/figsize.gif)
+        myim = junkie('cells_movie.tif', figsize=(8, 8)
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a new one with additional functionality:
-
-![Toolbar](./docs/toolbar.gif)
 
 ## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
 
