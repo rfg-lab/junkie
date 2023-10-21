@@ -60,6 +60,8 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a new one with additional functionality:
 
+![refresh_icon](./docs/refresh_icon.svg){width=250}
+
 <img src="./docs/refresh_icon.svg" alt="drawing" width="32"/>
 
 <img src="./docs/arrows_h_icon.svg" alt="drawing" width="32"/>
