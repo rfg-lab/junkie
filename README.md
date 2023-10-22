@@ -58,20 +58,16 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
         myim = junkie('cells_movie.tif', figsize=(8, 8)
 
-[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a new one with additional functionality:
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) provides access to the standard [matplotlib](https://matplotlib.org/) toolbar, and also includes a second toolbar with additional functionality:
 
-![refresh_icon](./docs/refresh_icon.png)
-
-![refresh_icon](./docs/arrows_h_icon.png)
-
-![refresh_icon](./docs/arrows_v_icon.png)
-
-![refresh_icon](./docs/shield_icon.png)
-
-![refresh_icon](./docs/area_chart_icon.png)
-
-![refresh_icon](./docs/fast_forward_icon.png)
-
+|icon|function|
+|----------------------------------------|------------------------|
+|![refresh_icon](./docs/refresh_icon.png)|rotate 90&deg; clockwise
+|![refresh_icon](./docs/arrows_h_icon.png)|flip horizontally|
+|![refresh_icon](./docs/arrows_v_icon.png)|flip vertically|
+|![refresh_icon](./docs/shield_icon.png)|invert color map|
+|![refresh_icon](./docs/area_chart_icon.png)|hide/show axes|
+|![refresh_icon](./docs/fast_forward_icon.png)|continuous/discrete update|
 
 ## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
 
