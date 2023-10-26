@@ -280,7 +280,7 @@ class junkie:
             _, ext = os.path.splitext(file_path)
 
             # First try to read images within the allowed extensions.
-            if ext in junkie.image_extensions:
+            if str.lower(ext) in junkie.image_extensions:
                 im = skimage.io.imread(file_path)
             # If the extension is unknown, try to read as a tiff file.
             else:
@@ -293,11 +293,7 @@ class junkie:
             channels: List[np.ndarray] = [[] for _ in channel_strs]
 
             for filename in os.listdir(file_path):
-                _, ext = os.path.splitext(os.path.join(file_path, filename))
-                if ext in junkie.image_extensions:
-                    img = skimage.io.imread(os.path.join(file_path, filename))
-                else:
-                    img = None
+                img = self.read_image(os.path.join(file_path, filename))
 
                 if img is not None:
                     index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
