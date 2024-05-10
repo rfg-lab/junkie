@@ -52,6 +52,10 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
         myim = junkie([astack, 'cells_movie.tif'])
 
+- You can combine the list input with the [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) class method *read_image* to display image channels side-by-side:
+
+        myim = junkie([*junkie.read_image('./slices', ('488', '561'))])
+
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
 
 - *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.

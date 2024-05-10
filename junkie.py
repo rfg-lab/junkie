@@ -46,7 +46,7 @@ class junkie:
     def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         # if volume is a str, read it as an image.
         if isinstance(volume, str):
-            volume = self.read_image(volume, channel_strs)
+            volume = junkie.read_image(volume, channel_strs)
             if volume is None:
                 # throw exception instead.
                 print(f'No volume found at that path. The current path is {os.path.curdir}.')
@@ -55,7 +55,7 @@ class junkie:
             volume_list: List = []
             for avolume in volume:
                 if isinstance(avolume, str):
-                    loaded_stack = self.read_image(avolume, channel_strs)
+                    loaded_stack = junkie.read_image(avolume, channel_strs)
                     if loaded_stack is not None:
                         volume_list.append(loaded_stack)
                 elif isinstance(avolume, np.ndarray):
@@ -286,7 +286,8 @@ class junkie:
 
         self.display_slice()
 
-    def read_image(self, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
+    @classmethod
+    def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
         if os.path.isfile(file_path):        
@@ -306,7 +307,7 @@ class junkie:
             channels: List[np.ndarray] = [[] for _ in channel_strs]
 
             for filename in os.listdir(file_path):
-                img = self.read_image(os.path.join(file_path, filename))
+                img = junkie.read_image(os.path.join(file_path, filename))
 
                 if img is not None:
                     index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
