@@ -25,8 +25,8 @@ class junkie:
 
     Arguments:
     volume = 2D-5D input image as a numpy array OR file/folder path OR a list of
-      numpy arrays and file/folder paths to display side-by-side (all images in
-      the list must have the same dimensions)
+      numpy arrays and file/folder paths to concatenate sideways (i.e. display 
+      side-by-side, but all images in the list must have the same dimensions)
     channel_strs = tuple of strings to distinguish files from different channels 
       (if opening a multichannel image from a file sequence)
     cmap = default('gray'), string for the matplotlib colormap

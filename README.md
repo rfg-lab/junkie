@@ -48,6 +48,10 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
         myim = junkie('./slices', ('488', '561'))
 
+- You can use a list of numpy arrays and/or paths to concatenate sideways (i.e. display side-by-side, but all the images must have the same dimensions!!):
+
+        myim = junkie([astack, 'cells_movie.tif'])
+
 [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) has a couple of additional parameters:
 
 - *cmap* (str) indicates the color map used to display the image. It defaults to *'gray'*. Check [here](https://matplotlib.org/stable/tutorials/colors/colormaps.html) for a list of color maps.
