@@ -9,7 +9,7 @@ import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
-__version__: str = '2023.10.3'  # this must be here for pyproject.toml to find it.
+__version__: str = '2024.5.0'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
@@ -24,7 +24,9 @@ class junkie:
     slice plane ands slice number being viewed. 
 
     Arguments:
-    volume = 2D-5D input image as a numpy array or file/folder path
+    volume = 2D-5D input image as a numpy array OR file/folder path OR a list of
+      numpy arrays and file/folder paths to display side-by-side (all images in
+      the list must have the same dimensions)
     channel_strs = tuple of strings to distinguish files from different channels 
       (if opening a multichannel image from a file sequence)
     cmap = default('gray'), string for the matplotlib colormap
@@ -48,6 +50,17 @@ class junkie:
             if volume is None:
                 # throw exception instead.
                 print(f'No volume found at that path. The current path is {os.path.curdir}.')
+
+        if isinstance(volume, list):
+            volume_list: List = []
+            for avolume in volume:
+                if isinstance(avolume, str):
+                    loaded_stack = self.read_image(avolume, channel_strs)
+                    if loaded_stack is not None:
+                        volume_list.append(loaded_stack)
+                elif isinstance(avolume, np.ndarray):
+                    volume_list.append(avolume)
+            volume = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
 
         plt.style.use('dark_background')
         self.volume: np.ndarray = volume
