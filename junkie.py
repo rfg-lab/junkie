@@ -2,6 +2,7 @@ import os
 from typing import List, Optional, Tuple
 
 import numpy as np
+import scipy.stats as scistats
 import skimage
 import IPython
 IPython.get_ipython().run_line_magic('matplotlib', 'widget')
@@ -234,8 +235,8 @@ class junkie:
         self.display_slice(True)
 
     def _autocontrast_button_click(self, b):
-        low = np.min(self.image_data[self.curslice,:,:])
-        high = np.max(self.image_data[self.curslice,:,:])
+        low = scistats.mode(self.slices[self.curslice,:,:].ravel())[0]
+        high = np.percentile(self.slices[self.curslice,:,:], 99)
 
         self._vmin_slider.value = low
         self._vmax_slider.value = high
