@@ -106,7 +106,7 @@ class junkie:
         self.axes_visible: bool = True
         self.continuous_update: bool = True
         self.curslice: int = 0
-        self.view_plane: str = list(junkie.orientations.keys())[0]
+        self.view_plane: int = 0
 
         self.create_UI()
  
