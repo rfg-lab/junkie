@@ -10,7 +10,7 @@ import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
-__version__: str = '2025.3.2'  # this must be here for pyproject.toml to find it.
+__version__: str = '2025.3.3'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
@@ -106,7 +106,7 @@ class junkie:
         self.axes_visible: bool = True
         self.continuous_update: bool = True
         self.curslice: int = 0
-        self.view_plane: int = 0
+        self.view_plane: str = list(junkie.orientations.keys())[0]
 
         self.create_UI()
  
