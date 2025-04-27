@@ -70,12 +70,12 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
 |icon|function|
 |----------------------------------------|------------------------|
-|![refresh_icon](./docs/refresh_icon.png)|rotate 90&deg; clockwise
-|![refresh_icon](./docs/arrows_h_icon.png)|flip horizontally|
-|![refresh_icon](./docs/arrows_v_icon.png)|flip vertically|
-|![refresh_icon](./docs/shield_icon.png)|invert color map|
-|![refresh_icon](./docs/area_chart_icon.png)|hide/show axes|
-|![refresh_icon](./docs/fast_forward_icon.png)|continuous/discrete update|
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/refresh_icon.png)|rotate 90&deg; clockwise
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/arrows_h_icon.png)|flip horizontally|
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/arrows_v_icon.png)|flip vertically|
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/shield_icon.png)|invert color map|
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/area_chart_icon.png)|hide/show axes|
+|![refresh_icon](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/fast_forward_icon.png)|continuous/discrete update|
 
 ## [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) today
 
