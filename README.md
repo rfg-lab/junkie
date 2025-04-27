@@ -1,4 +1,4 @@
-![Logo](./docs/junkie_logo_100x100.png)
+![Logo](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/junkie_logo_100x100.png)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
 # [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) (a JUpyter NotebooK Image Explorer)
@@ -81,7 +81,7 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
 As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), there may be small changes to the user interface. This is how [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) looks as of today:
 
-![JuNkIE today](./docs/junkie_today.gif)
+![JuNkIE today](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/junkie_today.gif)
 
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
@@ -96,4 +96,4 @@ If you would like to extend [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/ma
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
 development and maintenance of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
-![Sponsors](./docs/sponsors.png)
+![Sponsors](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/sponsors.png)
