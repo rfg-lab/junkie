@@ -1,3 +1,5 @@
+from version import __version__
+
 import os
 from typing import List, Optional, Tuple
 
@@ -9,8 +11,6 @@ IPython.get_ipython().run_line_magic('matplotlib', 'widget')
 import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
-
-__version__: str = '2025.4.3'  # this must be here for pyproject.toml to find it.
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
