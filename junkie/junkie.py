@@ -1,4 +1,4 @@
-from version import __version__
+from junkie.version import __version__
 
 import os
 from typing import List, Optional, Tuple
