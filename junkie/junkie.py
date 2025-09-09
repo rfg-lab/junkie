@@ -272,14 +272,14 @@ class junkie:
         if self._vmin_slider.value > self._vmax_slider.value:
             self._vmax_slider.value = self._vmin_slider.value
 
-        #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  # this used to be commented out ... check back in case of problems.  
         self.display_slice()
 
     def _vmax_slider_change(self, change):
         if self._vmax_slider.value < self._vmin_slider.value:
             self._vmin_slider.value = self._vmax_slider.value
 
-        #self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  
+        self.pix_val_min_max[0], self.pix_val_min_max[1] = self._vmin_slider.value, self._vmax_slider.value  # this used to be commented out ... check back in case of problems.  
         self.display_slice()
 
     def _colormap_dropdown_change(self, change):
