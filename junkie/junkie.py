@@ -301,7 +301,7 @@ class junkie:
             else:
                 try:
                     im = skimage.io.imread(file_path, plugin='tifffile')
-                except:
+                except Exception:
                     return None
         
         elif os.path.isdir(file_path):
