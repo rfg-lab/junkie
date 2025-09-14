@@ -44,9 +44,6 @@ include = ["junkie", "junkie.*"]
 [tool.setuptools.package-data]
 "*" = ["*.ipynb", "*.png"]
 
-[tool.distutils.bdist_wheel]
-py_limited_api = "cp10"
-
 [project.urls]
 "Homepage" = "https://bitbucket.com/rfg_lab/junkie"
 "Bug Tracker" = "https://bitbucket.com/rfg_lab/junkie/issues"
