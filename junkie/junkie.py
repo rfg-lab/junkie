@@ -6,6 +6,7 @@ from typing import List, Optional, Tuple
 import numpy as np
 import scipy.stats as scistats
 import skimage
+import tifffile
 import IPython
 IPython.get_ipython().run_line_magic('matplotlib', 'widget')
 import IPython.display as IPyd
@@ -301,7 +302,7 @@ class junkie:
             # If the extension is unknown, try to read as a tiff file.
             else:
                 try:
-                    im = skimage.io.imread(file_path)
+                    im = tifffile.imread(file_path)
                 except Exception:
                     return None
         
