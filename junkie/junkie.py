@@ -13,6 +13,8 @@ import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
 
+from junkie.version import __version__
+
 
 # You will need this line in your jupyter notebook: %matplotlib widget
 
@@ -36,8 +38,6 @@ class junkie:
     
     """
     
-    __version__: str = __version__  # defines junkie.__version__
-
     next_figure_index: str = 1
     orientations = {'x-y': [0, 1, 2], 'z-x': [1, 2, 0], 'z-y': [2, 1, 0]}
     button_layout = {'width': 'auto', 'height': '32px'}
