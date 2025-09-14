@@ -8,6 +8,7 @@ import junkie
 
 FIXTURE_DIR: str = os.path.join(os.path.split(os.path.split(junkie.__file__)[0])[0], "tests", "fixtures")
 GRAY_STACK_FIXTURE: str = "cells_movie.tif"
+GRAY_STACK_FIXTURE_NOEXT: str = "cells_movie.img"
 COLOUR_STACK_FIXTURE: str = "colour_stack.tif"
 GRAY_SEQUENCE_FIXTURE: str = 'slices'
 
@@ -26,6 +27,9 @@ def gray_stack_fixture() -> numpy.ndarray:
 
 def gray_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE)  
+
+def gray_path_fixture_noext() -> str:
+    return os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE_NOEXT)  
 
 def gray_sequence_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, GRAY_SEQUENCE_FIXTURE)
