@@ -28,12 +28,6 @@ dependencies = [
   "scikit-image",
 ]
 
-[tool.cibuildwheel.macos.environment]
-MACOSX_DEPLOYMENT_TARGET = "10.12"
-
-[tool.cibuildwheel]
-skip = ["*-musllinux_*"]
-
 [tool.setuptools.dynamic]
 version = {attr = "junkie.version.__version__"}
 

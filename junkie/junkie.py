@@ -1,5 +1,3 @@
-from junkie.version import __version__
-
 import os
 from typing import List, Optional, Tuple
 
@@ -8,12 +6,14 @@ import scipy.stats as scistats
 import skimage
 import tifffile
 import IPython
-IPython.get_ipython().run_line_magic('matplotlib', 'widget')
+ipython = IPython.get_ipython()
+if ipython:
+    ipython.run_line_magic('matplotlib', 'widget')
 import IPython.display as IPyd
 import ipywidgets as ipyw
 import matplotlib.pyplot as plt
-
 from junkie.version import __version__
+
 
 
 # You will need this line in your jupyter notebook: %matplotlib widget
@@ -44,7 +44,7 @@ class junkie:
     button_style = {'font_size': '14px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
     colormaps: List[str] = plt.colormaps()
-    
+
     def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
         # if volume is a str, read it as an image.
         if isinstance(volume, str):
