@@ -5,7 +5,11 @@
 
 ## Installing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
-To install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), type:  
+We recommend that you install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) using [uv](https://github.com/astral-sh/uv):
+
+    $ uv pip install junkie-rfglab
+
+[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) can also be installed using [pip](https://pip.pypa.io/en):  
 
     $ python3 -m pip install --no-cache-dir -U junkie-rfglab
 
