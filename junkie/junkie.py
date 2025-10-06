@@ -51,7 +51,7 @@ class junkie:
             volume = junkie.read_image(volume, channel_strs)
             if volume is None:
                 # throw exception instead.
-                print(f'No volume found at that path. The current path is {os.path.curdir}.')
+                print(f'No volume found at that path. The current path is {os.path.abspath(os.path.curdir)}.')
 
         if isinstance(volume, list):
             volume_list: List = []
