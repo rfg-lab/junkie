@@ -105,7 +105,7 @@ class junkie:
 
         self.create_UI()
 
-        self.display_slice(reset_slices=True)
+        self.display_slice(True)
    
     def reset_volume(self, reset_range: bool = True):
             self.color = self.volume[self._channel_slider.value]
@@ -269,8 +269,8 @@ class junkie:
         self.display_slice(True)
 
     def _autocontrast_button_click(self, b):
-        low = scistats.mode(self.slices[self.curslice,:,:].ravel())[0]
-        high = np.percentile(self.slices[self.curslice,:,:], 99)
+        low = scistats.mode(self.image_data[self.curslice,:,:].ravel())[0]
+        high = int(np.percentile(self.image_data[self.curslice,:,:], 99))
 
         self._vmin_slider.value = low
         self._vmax_slider.value = high
