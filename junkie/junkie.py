@@ -208,6 +208,7 @@ class junkie:
         junkie.next_figure_index += 1
         self.hist_fig.canvas.header_visible = False
         self.hist_fig.canvas.toolbar_visible = False
+        self.hist_fig.canvas.footer_visible = False
         plt.ion()
 
         self.hist_widget = self.hist_fig.canvas
