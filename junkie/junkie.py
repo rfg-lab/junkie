@@ -97,13 +97,6 @@ class junkie:
         self.figsize: Tuple[int, int] = figsize
         self.pix_val_min_max: List = [np.min(self.color), np.max(self.color)]  # stores min and max pixels values in the current channel.
 
-        self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
-        junkie.next_figure_index += 1
-        self.im_axes = None
-
-        self.fig.canvas.header_visible = False  # remove the figure number; handle functions in canvas could be useful to control interaction.
-        # self.fig.canvas.toolbar_visible = False
-
         # state properties.
         self.axes_visible: bool = True
         self.continuous_update: bool = True
@@ -111,7 +104,7 @@ class junkie:
         self.view_plane: str = list(junkie.orientations.keys())[0]
 
         self.create_UI()
- 
+
         self.display_slice(reset_slices=True)
    
     def reset_volume(self, reset_range: bool = True):
@@ -129,17 +122,26 @@ class junkie:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
             
-            self._Z_slider.max = self.image_data.shape[0]-1
+            self._Z_slider.max = self.volume.shape[2]-1 if self.volume.shape[2]>1 else 1
+
+            if self.curslice > self._Z_slider.max:
+                self._Z_slider.value = 0
+
+            self._vmin_slider.max = self._vmax_slider.max = self.pix_val_min_max[1]
+
+            self._channel_slider.max = self.volume.shape[0]-1 if self.volume.shape[0]>1 else 1
+            self._t_slider.max = self.volume.shape[1]-1 if self.volume.shape[1]>1 else 1
 
             self._setupUI()            
             
             plt.figure(self.fig)
             self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
-            
+
         # Plot slice for the given plane and slice.
         else:
             self.im_axes.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)
-            
+        
+        self.plot_histogram()
 
     def create_UI(self):
         # buttons
@@ -194,9 +196,26 @@ class junkie:
         self._colormap_dropdown = ipyw.Dropdown(options=junkie.colormaps, value=self.cmap, tooltip='colormap')
         self._colormap_dropdown.observe(self._colormap_dropdown_change, 'value')
 
-        self.new_toolbar = ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, ipyw.HBox([self._autocontrast_button, self._colormap_dropdown])])]), ipyw.HBox([self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._axes_button, self._continuousupdate_button])])
+        self.fig = plt.figure(junkie.next_figure_index, figsize=self.figsize)
+        junkie.next_figure_index += 1
+        self.im_axes = None
+
+        self.fig.canvas.header_visible = False  # remove the figure number; handle functions in canvas could be useful to control interaction.
+        # self.fig.canvas.toolbar_visible = False
+
+        plt.ioff()  # this is here so that the figure is not plotted twice (once when created, because %matplotlib widget, and a second time when added to the HBox).
+        self.hist_fig = plt.figure(junkie.next_figure_index, figsize=(2, 1), facecolor='white')
+        junkie.next_figure_index += 1
+        self.hist_fig.canvas.header_visible = False
+        self.hist_fig.canvas.toolbar_visible = False
+        plt.ion()
+
+        self.hist_widget = self.hist_fig.canvas
+
+        self.new_toolbar = ipyw.HBox([ipyw.VBox([ipyw.HBox([ipyw.VBox([self._channel_slider, self._t_slider, self._Z_slider]), self._plane_selection, ipyw.VBox([self._vmin_slider, self._vmax_slider, ipyw.HBox([self._autocontrast_button, self._colormap_dropdown])])]), ipyw.HBox([self._rotate_button, self._fliph_button, self._flipv_button, self._invert_button, self._axes_button, self._continuousupdate_button])]), self.hist_widget])
 
         IPyd.display(self.new_toolbar)
+        
 
     # Enables/disables UI components.
     def _setupUI(self):
@@ -204,6 +223,18 @@ class junkie:
         self._t_slider.disabled = False if self.volume.shape[1] > 1 else True
         self._Z_slider.disabled = False if self.slices.shape[0] > 1 else True
         self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
+
+    def plot_histogram(self):
+        plt.figure(self.hist_fig)
+        plt.clf()
+        plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), density=True, color='purple')
+        plt.gca().set_facecolor('white')
+        plt.xlim([-5, 260])
+
+        max_y = plt.gca().get_ylim()[1]
+
+        plt.plot([self._vmin_slider.value, self._vmin_slider.value], [0, max_y], color='red')
+        plt.plot([self._vmax_slider.value, self._vmax_slider.value], [0, max_y], color='cyan')
 
     def _axes_button_click(self, b):
         if self.axes_visible:
@@ -243,6 +274,14 @@ class junkie:
         self._vmin_slider.value = low
         self._vmax_slider.value = high
 
+        old_update = self.continuous_update
+        self.continuous_update = True
+        
+        self._vmin_slider_change(None)
+        self._vmax_slider_change(None)
+
+        self.continuous_update = old_update
+
     def _continuousupdate_button_click(self, b):
         self.continuous_update = not self.continuous_update
         
@@ -268,7 +307,7 @@ class junkie:
             self.display_slice(True)
 
     def _view_change(self, change):
-        self.display_slice()
+        self.display_slice(True)
 
     def _vmin_slider_change(self, change):
         if self._vmin_slider.value > self._vmax_slider.value:
