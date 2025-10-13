@@ -122,7 +122,7 @@ class junkie:
             self.view_plane = self._plane_selection.value
             self.image_data = np.transpose(self.slices, junkie.orientations[self.view_plane])
             
-            self._Z_slider.max = self.volume.shape[2]-1 if self.volume.shape[2]>1 else 1
+            self._Z_slider.max = self.image_data.shape[0]-1 if self.image_data.shape[0]>1 else 1 
 
             if self.curslice > self._Z_slider.max:
                 self._Z_slider.value = 0
