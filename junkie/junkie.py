@@ -346,6 +346,21 @@ class junkie:
                 except Exception:
                     return None
         
+            # Multi-channel images: shift the number of channels (im.shape[2]) to the first dimension.
+            if im.ndim == 3 and (im.shape[2] == 3 or im.shape[2] == 4): # without (3) or with (4) alpha channel
+                im = np.rollaxis(im, 2) # ignore the alpha channel if there were one.
+
+            # Multi-channel time series.
+            elif im.ndim == 4:
+                # shift the number of channels (im.shape[2]) to the first dimension.
+                im = np.rollaxis(im, 3)
+
+                #volume_list: list = []
+                #for achannel in im:
+                #    volume_list.append(achannel)
+                #
+                #im = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
+
         elif os.path.isdir(file_path):
             channels: List[np.ndarray] = [[] for _ in channel_strs]
 
