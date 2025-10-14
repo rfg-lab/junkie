@@ -13,10 +13,6 @@ We recommend that you install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/
 
     $ python3 -m pip install --no-cache-dir -U junkie-rfglab
 
-[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) can also be installed with [conda/miniconda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/download.html#) or [mamba](https://anaconda.org/conda-forge/mamba) (keep in mind that [mamba](https://anaconda.org/conda-forge/mamba) is much faster):  
-
-    $ mamba install -c rodrigofg junkie-rfglab
-
 We do most of the development and testing of [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) in [Jupyter Lab](https://jupyter.org/install), so we recommend using [Jupyter Lab](https://jupyter.org/install). 
 
 ### A note on the Python interpreter
