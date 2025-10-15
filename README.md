@@ -26,7 +26,7 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
-    from junkie import junkie
+    from junkie.junkie import junkie
 
 There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 

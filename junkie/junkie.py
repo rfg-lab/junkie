@@ -231,7 +231,7 @@ class junkie:
         plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), density=True, color='purple')
         plt.gca().set_facecolor('white')
         plt.xlim([-5, 260])
-
+                
         max_y = plt.gca().get_ylim()[1]
 
         plt.plot([self._vmin_slider.value, self._vmin_slider.value], [0, max_y], color='red')
