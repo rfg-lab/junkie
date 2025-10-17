@@ -230,7 +230,7 @@ class junkie:
         plt.clf()
         plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), density=True, color='purple')
         plt.gca().set_facecolor('white')
-        plt.xlim([-5, 260])
+        plt.xlim([-5, int(self.pix_val_min_max[1])+5])
                 
         max_y = plt.gca().get_ylim()[1]
 
