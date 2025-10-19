@@ -13,11 +13,11 @@ COLOUR_STACK_FIXTURE: str = "colour_stack.tif"
 GRAY_SEQUENCE_FIXTURE: str = 'slices'
 
 
-def junkie_gray_fixture() -> junkie.junkie.junkie:
-    return junkie.junkie.junkie(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))
+def junkie_gray_fixture() -> junkie.junkie:
+    return junkie.junkie(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))
 
-#def climax_colour_fixture() -> climax.climax.climax:
-#    return climax.climax.climax(os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE))
+#def climax_colour_fixture() -> climax.climax:
+#    return climax.climax(os.path.join(FIXTURE_DIR, COLOUR_STACK_FIXTURE))
 
 def gray_stack_fixture() -> numpy.ndarray:
     return skio.imread(os.path.join(FIXTURE_DIR, GRAY_STACK_FIXTURE))
