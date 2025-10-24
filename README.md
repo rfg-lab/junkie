@@ -36,9 +36,13 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
         astack = skio.imread('cells_movie.tif')
         myim = junkie(astack)
 
-- You can also specifiy the path to the image that you want to open:
+- You can also specifiy the path to the image that you want to open ...:
 
         myim = junkie('cells_movie.tif')
+
+- ... including zarr files:
+
+        myim = junkie('cells_movie.zarr')
 
 - Or you can indicate a folder that contains an image sequence:
 

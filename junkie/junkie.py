@@ -1,17 +1,20 @@
 import os
 from typing import List, Optional, Tuple
 
+import matplotlib.pyplot as plt
 import numpy as np
 import scipy.stats as scistats
 import skimage
 import tifffile
+import zarr
+
 import IPython
 ipython = IPython.get_ipython()
 if ipython:
     ipython.run_line_magic('matplotlib', 'widget')
 import IPython.display as IPyd
 import ipywidgets as ipyw
-import matplotlib.pyplot as plt
+
 from junkie.version import __version__
 
 
@@ -43,6 +46,7 @@ class junkie:
     button_layout = {'width': 'auto', 'height': '32px'}
     button_style = {'font_size': '14px'}
     image_extensions: Tuple[str] = ('.tif', '.tiff', '.jpg', '.jpeg', '.gif', '.png', '.bmp')
+    zarr_extension: str = '.zarr'
     colormaps: List[str] = plt.colormaps()
 
     def __init__(self, volume: np.ndarray|str, channel_strs: Optional[Tuple[str]] = ('', ), cmap:str = 'gray', figsize: Tuple[int, int] =(4,4)):
@@ -333,9 +337,9 @@ class junkie:
     def read_image(cls, file_path: str, channel_strs: Optional[Tuple[str]]=('',)) -> Optional[np.ndarray]:
         im: np.ndarray = None
 
-        if os.path.isfile(file_path):        
-            _, ext = os.path.splitext(file_path)
+        _, ext = os.path.splitext(file_path)
 
+        if os.path.isfile(file_path):            
             # First try to read images within the allowed extensions.
             if str.lower(ext) in junkie.image_extensions:
                 im = skimage.io.imread(file_path)
@@ -362,17 +366,26 @@ class junkie:
                 #im = np.concatenate(np.asarray(volume_list), axis=volume_list[0].ndim-1)
 
         elif os.path.isdir(file_path):
-            channels: List[np.ndarray] = [[] for _ in channel_strs]
+            # Open a zarr array.
+            if str.lower(ext) == junkie.zarr_extension:
+                try:
+                    im = zarr.open_array(file_path)
+                except Exception:
+                    return None    
 
-            for filename in os.listdir(file_path):
-                img = junkie.read_image(os.path.join(file_path, filename))
+            # Or process a file sequence.
+            else:
+                channels: List[np.ndarray] = [[] for _ in channel_strs]
 
-                if img is not None:
-                    index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
+                for filename in os.listdir(file_path):
+                    img = junkie.read_image(os.path.join(file_path, filename))
 
-                    if index_list != []:
-                        channels[index_list[0]].append(img)
+                    if img is not None:
+                        index_list = [theindex for theindex in range(len(channel_strs)) if channel_strs[theindex] in filename]
 
-            im = np.asarray(channels)
+                        if index_list != []:
+                            channels[index_list[0]].append(img)
+
+                im = np.asarray(channels)
 
         return im

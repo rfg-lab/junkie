@@ -11,6 +11,7 @@ GRAY_STACK_FIXTURE: str = "cells_movie.tif"
 GRAY_STACK_FIXTURE_NOEXT: str = "cells_movie.img"
 COLOUR_STACK_FIXTURE: str = "colour_stack.tif"
 GRAY_SEQUENCE_FIXTURE: str = 'slices'
+ZARR_FIXTURE: str = '4D_stack.zarr'
 
 
 def junkie_gray_fixture() -> junkie.junkie:
@@ -33,5 +34,8 @@ def gray_path_fixture_noext() -> str:
 
 def gray_sequence_path_fixture() -> str:
     return os.path.join(FIXTURE_DIR, GRAY_SEQUENCE_FIXTURE)
+
+def zarr_path_fixture() -> str:
+    return os.path.join(FIXTURE_DIR, ZARR_FIXTURE)  
 
 
