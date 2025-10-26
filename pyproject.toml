@@ -29,7 +29,7 @@ dependencies = [
   "scipy>=1.16.1",
   "scikit-image",
   "tifffile>=2025.8.28",
-  "zarr>=3.1.3",
+  "zarr",  # using 3.1.3 ... but that version seems to cause problems in binder ... so leave empty for now.
 ]
 
 [tool.setuptools.dynamic]
