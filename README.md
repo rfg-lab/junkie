@@ -85,7 +85,7 @@ There are a few ways to open an image with [JuNkIE](https://bitbucket.org/rfg_la
 
 As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), there may be small changes to the user interface. This is how [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) looks as of today:
 
-![JuNkIE today](https://bitbucket.org/rfg_lab/junkie/raw/64d3877b39417d70e6dc0cf18814495b4d9a57b7/docs/junkie_today.gif)
+![JuNkIE today](https://bitbucket.org/rfg_lab/junkie/raw/f46de981b7d3a6c58c4cad320f2b8cd13de95ca1/docs/junkie_today.gif)
 
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
