@@ -71,7 +71,7 @@ We designed the `CLImax` user interface with *textual* [@mcgugan2021] (\autoref{
 
 `CLImax` can be invoked from the command line with different options (\autoref{fig:fig4}). Similar to the `JuNkIE` API, the `CLImax` command line parameters enable image selection and substring and colour map specification, as well as initial zoom level, particularly important given that image rendering in the terminal is computationally intensive, with a cost that increases with the number of pixels to be rendered. 
 
-`CLImax` is also tested with pytest, using the asyncio plugin [@seifert2015] to test asynchronous user interaction. `CLImax` tests pro-vide code coverage greater than 90%.
+`CLImax` is also tested with *pytest*, using the *asyncio* plugin [@seifert2015] to test asynchronous user interaction. `CLImax` tests provide code coverage greater than 90%.
 
 # Conclusion
 
