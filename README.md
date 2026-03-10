@@ -24,7 +24,7 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 ## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
-[![Binder](https://mybinder.org/badge_logo.svg)](https://hub.bids.mybinder.org/user/rfg_lab-junkie-eyyq7b0r/doc/tree/docs/using_junkie.ipynb)
+[![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?urlpath=%2Fdoc%2Ftree%2F.%2Fdocs%2Fusing_junkie.ipynb)
 
 To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
