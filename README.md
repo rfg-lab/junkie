@@ -7,6 +7,8 @@
 
 ## Installing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
+*If you want to try out [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) without having to install it, click this button:* [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?urlpath=%2Fdoc%2Ftree%2F.%2Fdocs%2Fusing_junkie.ipynb)
+
 We recommend that you install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) using [uv](https://github.com/astral-sh/uv):
 
     $ uv pip install junkie-rfglab
