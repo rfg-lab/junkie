@@ -9,6 +9,8 @@
 
 *If you want to try out [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) without having to install it, click this button:* [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?urlpath=%2Fdoc%2Ftree%2F.%2Fdocs%2Fusing_junkie.ipynb)
 
+*[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) is also distributed with a sample [notebook](https://bitbucket.org/rfg_lab/junkie/src/master/docs/using_junkie.ipynb) that can be run locally, or in a hosted notebook service such as [Colab](https://colab.research.google.com/).*
+
 We recommend that you install [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) using [uv](https://github.com/astral-sh/uv):
 
     $ uv pip install junkie-rfglab
@@ -27,6 +29,14 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 ## Using [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/git/https%3A%2F%2Fbitbucket.org%2Frfg_lab%2Fjunkie/HEAD?urlpath=%2Fdoc%2Ftree%2F.%2Fdocs%2Fusing_junkie.ipynb)
+
+*[JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/) is distributed with several sample images that can be found in the [docs](https://bitbucket.org/rfg_lab/junkie/src/master/docs) folder. The images include:*
+
+- *[cells_movie.tif](https://bitbucket.org/rfg_lab/junkie/src/master/docs/cells_movie.tif): single-channel, 150x150 multi-page tif with 90 time points; each image in the sequence is the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the ectoderm of a fruit fly embryo*
+
+- *[cells_movie.zarr](https://bitbucket.org/rfg_lab/junkie/src/master/docs/cells_movie.zarr/): three-channel, 512x512 [zarr](https://zarr.dev/) image with 22 time points; each time point represents the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the epidermis of a fruit fly embryo; the first channel shows cell nuclei, the second and third channels (repeated) show the cytoskeletal protein filamentous actin*
+
+- *[slices](https://bitbucket.org/rfg_lab/junkie/src/master/docs/slices/): two-channel, 512x512 image with 4 time points and 40 Z-slices per time point; each file represents one time point in a specific channel; the images show epithelial cells in the head of a fruit fly embryo; the first channel shows the cytoskeletal protein filamentous actin, the second channel shows cell-cell junctions*
 
 To start, open a notebook and import [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/):
 
