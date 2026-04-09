@@ -138,12 +138,16 @@ class junkie:
 
             self._setupUI()            
             
-            plt.figure(self.fig)
-            self.im_axes = plt.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
+            if self.im_axes is None:
+                self.im_axes = self.fig.add_subplot(111)
+                self.im_plot = self.im_axes.imshow(self.image_data[self.curslice,:,:], vmin=self._vmin_slider.value, vmax=self._vmax_slider.value, cmap=self.cmap)
+            else:
+                self.im_plot.set(data=self.image_data[self.curslice,:,:], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)
+
 
         # Plot slice for the given plane and slice.
         else:
-            self.im_axes.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)
+            self.im_plot.set(data=self.image_data[self.curslice, :, :], clim=[self._vmin_slider.value, self._vmax_slider.value], cmap=self.cmap)
         
         self.plot_histogram()
 
@@ -230,16 +234,15 @@ class junkie:
         self._plane_selection.disabled = False if self.slices.shape[0] > 1 else True
 
     def plot_histogram(self):
-        plt.figure(self.hist_fig)
-        plt.clf()
-        plt.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), density=True, color='purple')
-        plt.gca().set_facecolor('white')
-        plt.xlim([-5, int(self.pix_val_min_max[1])+5])
+        self.hist_fig.clf()
+        ax = self.hist_fig.add_subplot(111)
+        ax.hist(self.image_data[self.curslice].ravel(), int(self.pix_val_min_max[1]), density=True, color='purple')
+        ax.set_facecolor('white')
+        ax.set_xlim([-5, int(self.pix_val_min_max[1])+5])
                 
-        max_y = plt.gca().get_ylim()[1]
-
-        plt.plot([self._vmin_slider.value, self._vmin_slider.value], [0, max_y], color='red')
-        plt.plot([self._vmax_slider.value, self._vmax_slider.value], [0, max_y], color='cyan')
+        max_y = ax.get_ylim()[1]
+        ax.plot([self._vmin_slider.value, self._vmin_slider.value], [0, max_y], color='red')
+        ax.plot([self._vmax_slider.value, self._vmax_slider.value], [0, max_y], color='cyan')
 
     def _axes_button_click(self, b):
         if self.axes_visible:

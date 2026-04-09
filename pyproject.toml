@@ -12,18 +12,19 @@ authors = [
 description = "junkie is a JUpyter NotebooK Image Explorer"
 license = "GPL-3.0-or-later"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers=[
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",    
+    "Programming Language :: Python :: 3.14",    
     "Operating System :: OS Independent",
 ]
 dependencies = [
   "numpy>=1.23",
   "ipympl>=0.9",
   "IPython>=9.5.0",
+  "ipykernel>=6.30.1,<7.0",
   "ipywidgets>=8.0",
   "matplotlib>=3.7",
   "scipy>=1.16.1",
