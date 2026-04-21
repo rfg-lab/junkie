@@ -103,7 +103,9 @@ As we develop and improve [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/mast
 
 ## Citing [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
-If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite this repository. We are working on the paper!
+If you use [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/), please cite:
+
+Fernandez-Gonzalez R, Hawkins R. JuNkIE-CLImax: exploring multidimensional images in notebooks and the terminal. *MicroPubl Biol.* 2026 Apr 2;2026:10.17912/micropub.biology.002120. doi: 10.17912/micropub.biology.002120. eCollection 2026.
 
 ## Adding functionality onto [JuNkIE](https://bitbucket.org/rfg_lab/junkie/src/master/)
 
