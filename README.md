@@ -1,4 +1,4 @@
-![Logo](https://github.com/rfg-lab/junkie/tree/master/docs/junkie_logo_100x100.png)
+![Logo](https://github.com/rfg-lab/junkie/blob/master/docs/junkie_logo_100x100.png)
 [![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://opensource.org/licenses/GPL-3.0)
 
 # [JuNkIE](https://github.com/rfg-lab/junkie/) (a JUpyter NotebooK Image Explorer)
@@ -9,7 +9,7 @@
 
 *If you want to try out [JuNkIE](https://github.com/rfg-lab/junkie/) without having to install it, click this button:* [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/rfg-lab/junkie/HEAD)
 
-*[JuNkIE](https://github.com/rfg-lab/junkie/) is also distributed with a sample [notebook](https://github.com/rfg-lab/junkie/tree/master/docs/using_junkie.ipynb) that can be run locally, or in a hosted notebook service such as [Colab](https://colab.research.google.com/).*
+*[JuNkIE](https://github.com/rfg-lab/junkie/) is also distributed with a sample [notebook](https://github.com/rfg-lab/junkie/blob/master/docs/using_junkie.ipynb) that can be run locally, or in a hosted notebook service such as [Colab](https://colab.research.google.com/).*
 
 We recommend that you install [JuNkIE](https://github.com/rfg-lab/junkie/) using [uv](https://github.com/astral-sh/uv):
 
@@ -30,13 +30,13 @@ have [Python 3.10 or above](https://www.python.org/downloads/) installed.
 
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/rfg-lab/junkie/HEAD)
 
-*[JuNkIE](https://github.com/rfg-lab/junkie/) is distributed with several sample images that can be found in the [docs](https://github.com/rfg-lab/junkie/tree/master/docs) folder. The images include:*
+*[JuNkIE](https://github.com/rfg-lab/junkie/) is distributed with several sample images that can be found in the [docs](https://github.com/rfg-lab/junkie/blob/master/docs) folder. The images include:*
 
-- *[cells_movie.tif](https://github.com/rfg-lab/junkie/tree/master/docs/cells_movie.tif): single-channel, 150x150 multi-page tiff image with 90 time points; each image in the sequence is the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the ectoderm of a fruit fly embryo*
+- *[cells_movie.tif](https://github.com/rfg-lab/junkie/blob/master/docs/cells_movie.tif): single-channel, 150x150 multi-page tiff image with 90 time points; each image in the sequence is the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the ectoderm of a fruit fly embryo*
 
-- *[cells_movie.zarr](https://github.com/rfg-lab/junkie/tree/master/docs/cells_movie.zarr/): three-channel, 512x512 [zarr](https://zarr.dev/) image with 22 time points; each time point represents the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the epidermis of a fruit fly embryo; the first channel shows cell nuclei, the second and third channels (repeated) show the cytoskeletal protein filamentous actin*
+- *[cells_movie.zarr](https://github.com/rfg-lab/junkie/blob/master/docs/cells_movie.zarr/): three-channel, 512x512 [zarr](https://zarr.dev/) image with 22 time points; each time point represents the maximum intensity projection of a spinning-disk confocal micrograph depicting epithelial cells in the epidermis of a fruit fly embryo; the first channel shows cell nuclei, the second and third channels (repeated) show the cytoskeletal protein filamentous actin*
 
-- *[slices](https://github.com/rfg-lab/junkie/tree/master/docs/slices/): two-channel, 512x512 tiff image sequence with 4 time points and 40 Z-slices per time point; each file contains one time point in a specific channel of a spinning-disk confocal micrograph depicting epithelial cells in the head of a fruit fly embryo; the first channel shows the cytoskeletal protein filamentous actin, the second channel shows cell-cell junctions*
+- *[slices](https://github.com/rfg-lab/junkie/blob/master/docs/slices/): two-channel, 512x512 tiff image sequence with 4 time points and 40 Z-slices per time point; each file contains one time point in a specific channel of a spinning-disk confocal micrograph depicting epithelial cells in the head of a fruit fly embryo; the first channel shows the cytoskeletal protein filamentous actin, the second channel shows cell-cell junctions*
 
 To start, open a notebook and import [JuNkIE](https://github.com/rfg-lab/junkie/):
 
@@ -88,18 +88,18 @@ There are a few ways to open an image with [JuNkIE](https://github.com/rfg-lab/j
 
 |icon|function|
 |----------------------------------------|------------------------|
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/refresh_icon.png)|rotate 90&deg; clockwise
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/arrows_h_icon.png)|flip horizontally|
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/arrows_v_icon.png)|flip vertically|
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/shield_icon.png)|invert color map|
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/area_chart_icon.png)|hide/show axes|
-|![refresh_icon](https://github.com/rfg-lab/junkie/tree/master/docs/fast_forward_icon.png)|continuous/discrete update|
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/refresh_icon.png)|rotate 90&deg; clockwise
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/arrows_h_icon.png)|flip horizontally|
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/arrows_v_icon.png)|flip vertically|
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/shield_icon.png)|invert color map|
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/area_chart_icon.png)|hide/show axes|
+|![refresh_icon](https://github.com/rfg-lab/junkie/blob/master/docs/fast_forward_icon.png)|continuous/discrete update|
 
 ## [JuNkIE](https://github.com/rfg-lab/junkie/) today
 
 As we develop and improve [JuNkIE](https://github.com/rfg-lab/junkie/), there may be small changes to the user interface. This is how [JuNkIE](https://github.com/rfg-lab/junkie/) looks as of today:
 
-![JuNkIE today](https://github.com/rfg-lab/junkie/tree/master/docs/junkie_today.gif)
+![JuNkIE today](https://github.com/rfg-lab/junkie/blob/master/docs/junkie_today.gif)
 
 ## Citing [JuNkIE](https://github.com/rfg-lab/junkie/)
 
@@ -116,4 +116,4 @@ If you would like to extend [JuNkIE](https://github.com/rfg-lab/junkie/), please
 We are grateful for the generous support from the following agencies and institutions, which contribute to the
 development and maintenance of [JuNkIE](https://github.com/rfg-lab/junkie/):
 
-![Sponsors](https://github.com/rfg-lab/junkie/tree/master/docs/sponsors.png)
+![Sponsors](https://github.com/rfg-lab/junkie/blob/master/docs/sponsors.png)
