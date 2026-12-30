@@ -3,7 +3,7 @@
 
 # [JuNkIE](https://github.com/rfg-lab/junkie/) (a JUpyter NotebooK Image Explorer)
 
-[JuNkIE](https://github.com/rfg-lab/junkie/) is a multidimensional image explorer for browsing and simple manipulation of 2D-5D images in Jupyter notebooks. If you are interested in exploring multidimensional images from the command line, checkout [CLIMAX](https://bitbucket.org/rfg_lab/climax/src/main/), our multidimensional image explorer for the terminal.
+[JuNkIE](https://github.com/rfg-lab/junkie/) is a multidimensional image explorer for browsing and simple manipulation of 2D-5D images in Jupyter notebooks. If you are interested in exploring multidimensional images from the command line, checkout [CLIMAX](https://github.com/rfg-lab/climax/), our multidimensional image explorer for the terminal.
 
 ## Installing [JuNkIE](https://github.com/rfg-lab/junkie/)
 
