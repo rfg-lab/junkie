@@ -44,5 +44,5 @@ include = ["junkie", "junkie.*"]
 "*" = ["*.ipynb", "*.png"]
 
 [project.urls]
-"Homepage" = "https://bitbucket.com/rfg_lab/junkie"
-"Bug Tracker" = "https://bitbucket.com/rfg_lab/junkie/issues"
+"Homepage" = "https://github.com/rfg-lab/junkie"
+"Bug Tracker" = "https://github.com/rfg-lab/junkie/issues"
