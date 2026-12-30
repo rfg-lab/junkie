@@ -105,7 +105,7 @@ As we develop and improve [JuNkIE](https://github.com/rfg-lab/junkie/), there ma
 
 If you use [JuNkIE](https://github.com/rfg-lab/junkie/), please cite:
 
-Fernandez-Gonzalez R, Hawkins R. JuNkIE-CLImax: exploring multidimensional images in notebooks and the terminal. *MicroPubl Biol.* 2026 Apr 2;2026:10.17912/micropub.biology.002120.
+Fernandez-Gonzalez R, Hawkins R. JuNkIE-CLImax: exploring multidimensional images in notebooks and the terminal. *MicroPubl Biol.* 2026 Apr 2;2026:10.17912/micropub.biology.002120. eCollection 2026.
 
 ## Adding functionality onto [JuNkIE](https://github.com/rfg-lab/junkie/)
 
