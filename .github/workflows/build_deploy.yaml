@@ -11,8 +11,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        #with:
-        #  fetch-depth: 0
       - uses: hynek/build-and-inspect-python-package@v2
 
   publish:
@@ -32,10 +30,5 @@ jobs:
         with:
           name: Packages
           path: dist/
-
-      #- name: Generate artifact attestation for sdist and wheel
-      #  uses: actions/attest-build-provenance@v2
-      #  with:
-      #    subject-path: "dist/*"
 
       - uses: pypa/gh-action-pypi-publish@release/v1
